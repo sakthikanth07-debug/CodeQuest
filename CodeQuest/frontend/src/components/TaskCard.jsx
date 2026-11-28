@@ -1,39 +1,25 @@
+import React from 'react'
 
-import { Button } from './ui/button'
-
-function TaskCard({ title, difficulty, status, onToggle }) {
-
+function TaskCard({ title, topic, difficulty, description }) {
   return (
-    <div className="bg-white p-5 rounded-lg shadow">
+    <div className="bg-white p-5 rounded-xl shadow border">
+      <h2 className="text-xl font-bold mb-2">{title}</h2>
 
-      <h3 className="text-lg font-bold">
-        {title}
-      </h3>
+      <p className="text-gray-600 mb-3">{description}</p>
 
-      <div className="flex justify-between items-center mt-3">
+      <p className="text-sm text-gray-500 mb-2">
+        Topic: {topic}
+      </p>
 
-        <span className="text-sm text-gray-600">
-          {difficulty}
-        </span>
-
-        <span className={`text-sm font-medium ${
-          status === 'Solved'
-            ? 'text-green-600'
-            : 'text-orange-500'
-        }`}>
-          {status}
-        </span>
-
-      </div>
-
-      <Button
-        className="mt-4"
-        onClick={onToggle}
-        variant="outline"
-      >
-        Change Status
-      </Button>
-
+      <span className={`text-sm font-semibold ${
+        difficulty === 'Easy'
+          ? 'text-green-600'
+          : difficulty === 'Medium'
+          ? 'text-yellow-600'
+          : 'text-red-600'
+      }`}>
+        {difficulty}
+      </span>
     </div>
   )
 }

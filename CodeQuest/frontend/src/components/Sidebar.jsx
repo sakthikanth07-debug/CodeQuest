@@ -1,50 +1,39 @@
-
 import React from 'react'
+import { NavLink } from 'react-router-dom'
 
-const Sidebar = ({ activePage, setActivePage }) => {
-
+function Sidebar() {
   const menuItems = [
-    'Dashboard',
-    'Practice Problems',
-    'My Progress',
-    'Leaderboard',
-    'Learning Paths',
-    'Settings'
+    { name: 'Dashboard', path: '/' },
+    { name: 'Practice Problems', path: '/practice' },
+    { name: 'Add Problem', path: '/add-problem' },
+    { name: 'My Progress', path: '/progress' },
+    { name: 'Leaderboard', path: '/leaderboard' }
   ]
 
   return (
+    <aside className="bg-gray-800 text-white p-4 md:w-60 md:min-h-screen md:shrink-0">
+      <h2 className="text-xl font-bold mb-4">Menu</h2>
 
-    <aside className="bg-gray-800 text-white w-full md:w-60 md:min-h-screen p-4 md:p-5 md:shrink-0">
-
-      <h2 className="text-xl font-bold mb-4">
-        Menu
-      </h2>
-
-      <ul className="flex flex-wrap md:flex-col gap-2 md:gap-4">
-
+      <ul className="flex flex-wrap md:flex-col gap-2">
         {menuItems.map(item => (
-
-          <li key={item}>
-
-            <button
-              onClick={() => setActivePage(item)}
-              className={`px-3 py-2 rounded-md text-sm md:text-base w-full text-left ${
-                activePage === item
-                  ? 'bg-blue-600 text-white'
-                  : 'hover:bg-gray-700 hover:text-blue-400'
-              }`}
+          <li key={item.path}>
+            <NavLink
+              to={item.path}
+              end={item.path === '/'}
+              className={({ isActive }) =>
+                `block px-3 py-2 rounded-md ${
+                  isActive
+                    ? 'bg-blue-600 text-white'
+                    : 'hover:bg-gray-700'
+                }`
+              }
             >
-              {item}
-            </button>
-
+              {item.name}
+            </NavLink>
           </li>
-
         ))}
-
       </ul>
-
     </aside>
-
   )
 }
 

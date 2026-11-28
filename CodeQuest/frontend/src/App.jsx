@@ -1,35 +1,44 @@
+import Dashboard from './pages/Dashboard'
+import Login from './pages/Login'
 
-import React, { useState } from 'react'
+import PracticeProblems from './components/PracticeProblems'
+import AddProblem from './components/AddProblem'
+import MyProgress from './components/MyProgress'
+import Leaderboard from './components/Leaderboard'
 
 import Navbar from './components/Navbar'
 import Sidebar from './components/Sidebar'
-import Dashboard from './pages/Dashboard'
+import Footer from './components/Footer'
+import { Routes, Route ,Navigate,Outlet } from 'react-router-dom'
 
-function App() {
-
-  const [activePage, setActivePage] = useState('Dashboard')
-
+function Layout() {
   return (
-
     <div className="min-h-screen bg-gray-100">
-
       <Navbar />
 
       <div className="flex flex-col md:flex-row">
+        <Sidebar />
 
-        <Sidebar
-          activePage={activePage}
-          setActivePage={setActivePage}
-        />
-
-        <main className="flex-1 min-w-0">
-          <Dashboard activePage={activePage} />
+        <main className="flex-1 min-w-0 p-4 md:p-6">
+          <Outlet />
         </main>
-
       </div>
-
     </div>
+  )
+}
 
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Dashboard />} />
+        <Route path="practice" element={<PracticeProblems />} />
+        <Route path="add-problem" element={<AddProblem />} />
+        <Route path="progress" element={<MyProgress />} />
+        <Route path="leaderboard" element={<Leaderboard />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
   )
 }
 
