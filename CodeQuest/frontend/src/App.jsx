@@ -10,6 +10,8 @@ import Navbar from './components/Navbar'
 import Sidebar from './components/Sidebar'
 import Footer from './components/Footer'
 import { Routes, Route ,Navigate,Outlet } from 'react-router-dom'
+import Students from './components/CodingChallenges'
+import ProblemManager from './components/ProblemManager'
 
 function Layout() {
   return (
@@ -37,6 +39,8 @@ function App() {
         <Route path="progress" element={<MyProgress />} />
         <Route path="leaderboard" element={<Leaderboard />} />
         <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="students" element={<Students />} />
+        <Route path="problems" element={<ProblemManager />} />
       </Route>
     </Routes>
   )

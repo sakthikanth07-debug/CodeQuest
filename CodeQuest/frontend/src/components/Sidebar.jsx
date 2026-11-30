@@ -7,7 +7,8 @@ function Sidebar() {
     { name: 'Practice Problems', path: '/practice' },
     { name: 'Add Problem', path: '/add-problem' },
     { name: 'My Progress', path: '/progress' },
-    { name: 'Leaderboard', path: '/leaderboard' }
+    { name: 'Leaderboard', path: '/leaderboard' },
+    { name: 'Problem Manager', path: '/problems' }
   ]
 
   return (

@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import problemSchema from '../lib/problemSchema'
+import problemschema from '../lib/problemschema'
 
 function AddProblem() {
   const [success, setSuccess] = useState(false)
@@ -12,7 +12,7 @@ function AddProblem() {
     reset,
     formState: { errors }
   } = useForm({
-    resolver: zodResolver(problemSchema),
+    resolver: zodResolver(problemschema),
     defaultValues: {
       title: '',
       topic: '',
