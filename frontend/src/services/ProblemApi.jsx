@@ -1,0 +1,106 @@
+
+import axios from "axios";
+
+const API_URL = "http://localhost:5000/api/problems";
+
+const getApiErrorMessage = (error, fallback) =>
+    error?.response?.data?.message || error?.message || fallback;
+
+const createApiError = (error, fallback) =>
+    new Error(getApiErrorMessage(error, fallback), { cause: error });
+
+
+// CREATE PROBLEM
+export const addProblem = async (problemData) => {
+    try {
+        const response = await axios.post(API_URL, problemData, {
+            withCredentials: true
+        });
+        return response.data;
+    }
+    catch (error) {
+        throw createApiError(error, "Cannot create problem.");
+    }
+};
+
+// GET PROBLEM BY ID
+export const getProblem = async (id) => {
+    try {
+        const response = await axios.get(`${API_URL}/${id}`, {
+            withCredentials: true
+        });
+        return response.data;
+    }
+    catch (error) {
+        throw createApiError(error, "Cannot fetch problem by ID.");
+    }
+};
+
+// UPDATE PROBLEM
+export const updateProblem = async (id, problemData) => {
+    try {
+        const response = await axios.put(`${API_URL}/${id}`, problemData, {
+            withCredentials: true
+        });
+        return response.data;
+    }
+    catch (error) {
+        throw createApiError(error, "Cannot update problem by ID.");
+    }
+};
+
+// DELETE PROBLEM
+export const deleteProblem = async (id) => {
+    try {
+        const response = await axios.delete(`${API_URL}/${id}`, {
+            withCredentials: true
+        });
+        return response.data;
+    }
+    catch (error) {
+        throw createApiError(error, "Cannot delete problem.");
+    }
+};
+
+// REGISTER STUDENT
+export const registerStudent = async (studentData) => {
+    try {
+        const response = await axios.post(
+            `${API_URL}/register`,
+            studentData
+        );
+        return response.data;
+    }
+    catch (error) {
+        throw createApiError(error, "Unable to register student.");
+    }
+};
+
+// LOGIN STUDENT
+export const loginStudent = async (data) => {
+    try {
+        const response = await axios.post(
+            `${API_URL}/login`,
+            data,
+            { withCredentials: true }
+        );
+        return response.data;
+    }
+    catch (error) {
+        throw createApiError(error, "Unable to log in.");
+    }
+};
+
+// GET PROFILE
+export const getProfile = async () => {
+    try {
+        const response = await axios.get(
+            `${API_URL}/profile`,
+            { withCredentials: true }
+        );
+        return response.data;
+    }
+    catch (error) {
+        throw createApiError(error, "Cannot fetch profile.");
+    }
+};
