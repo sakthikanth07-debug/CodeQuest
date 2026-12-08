@@ -1,0 +1,7 @@
+{"level":"info","message":"CodeQuest server running on port 5000","timestamp":"2026-12-07 22:56:18"}
+{"level":"info","message":"CodeQuest server running on port 5000","timestamp":"2026-12-07T17:29:52.630Z"}
+{"level":"info","message":"CodeQuest server running on port 5000","timestamp":"2026-12-08T03:07:03.272Z"}
+{"level":"info","message":"Socket authentication successful","timestamp":"2026-12-08T03:07:41.668Z","userId":"6b1569845cf51c49cf7af6af","userName":"luffy"}
+{"level":"info","message":"CodeQuest server running on port 5000","timestamp":"2026-12-08T03:11:26.514Z"}
+{"level":"info","message":"Socket authentication successful","timestamp":"2026-12-08T03:11:32.468Z","userId":"6b1569845cf51c49cf7af6af","userName":"luffy"}
+{"activityType":"problem_deleted","level":"info","message":"Workspace activity luffy deleted a problem","timestamp":"2026-12-08T03:15:41.187Z","userId":"6b1569845cf51c49cf7af6af","userName":"luffy"}

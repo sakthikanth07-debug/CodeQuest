@@ -18,7 +18,8 @@ export const sendAIMessage = async (message) => {
         console.error("AI API Error:", error);
 
         throw new Error(
-            error.response?.data?.message || "Unable to connect to AI"
+            error.response?.data?.message || "Unable to connect to AI",
+            { cause: error }
         );
     }
 };

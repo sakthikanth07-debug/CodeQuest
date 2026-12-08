@@ -5,6 +5,7 @@ import Student from '../model/Student.js';
 import { uploadToCloudinary } from '../utils/uploadToCloudinary.js';
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import emitActivity from "../utils/emitActivity.js";
 
 // REGISTER STUDENT
 export const registerStudent = async (req, res, next) => {
@@ -156,7 +157,7 @@ export const addProblem = async (req, res) => {
     try {
         let attachmentUrl = null;
         let attachmentPublicId = null;
-
+        
         // Upload image to Cloudinary if selected
         if (req.file) {
             const result = await uploadToCloudinary(req.file.buffer);
@@ -175,6 +176,11 @@ export const addProblem = async (req, res) => {
             attachmentUrl,
             attachmentPublicId
         });
+
+        emitActivity(req, {
+             type: "problem_created",
+            message: `${req.user.name} added a new problem`
+});
 
         res.status(201).json({
             message: "Problem added successfully",
@@ -230,6 +236,10 @@ export const updateProblem = async (req, res) => {
                 message: "Problem not found"
             });
         }
+        emitActivity(req, {
+            type: "problem_updated",
+            message: `${req.user.name} updated a problem`
+});
 
         res.status(200).json({
             message: "Problem updated successfully",
@@ -261,6 +271,11 @@ export const deleteProblem = async (req, res) => {
                 message: "Problem not found"
             });
         }
+        // Emit live workspace activity
+        emitActivity(req, {
+             type: "problem_deleted",
+             message: `${req.user.name} deleted a problem`
+});
 
         res.status(200).json({
             message: "Problem deleted successfully"

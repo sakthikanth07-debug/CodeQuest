@@ -15,6 +15,7 @@ import validateSchema from "../middleware/validateSchema.js";
 import authMiddleware from "../middleware/authMiddleware.js";
 import upload from "../middleware/upload.js";
 import roleMiddleware from "../middleware/roleMiddleware.js";
+import emitActivity from "../utils/emitActivity.js";
 
 const router = express.Router();
 

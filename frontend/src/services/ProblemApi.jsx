@@ -23,6 +23,19 @@ export const addProblem = async (problemData) => {
     }
 };
 
+// GET ALL PROBLEMS
+export const getProblems = async () => {
+    try {
+        const response = await axios.get(API_URL, {
+            withCredentials: true
+        });
+        return response.data;
+    }
+    catch (error) {
+        throw createApiError(error, "Cannot fetch problems.");
+    }
+};
+
 // GET PROBLEM BY ID
 export const getProblem = async (id) => {
     try {
