@@ -1,7 +1,7 @@
 
 import axios from "axios";
 
-const API_URL = "http://localhost:5000/api/problems";
+const API_URL = `${import.meta.env.VITE_API_URL}/api/problems`;
 
 const getApiErrorMessage = (error, fallback) =>
     error?.response?.data?.message || error?.message || fallback;
@@ -80,7 +80,8 @@ export const registerStudent = async (studentData) => {
     try {
         const response = await axios.post(
             `${API_URL}/register`,
-            studentData
+            studentData,
+            { withCredentials: true}
         );
         return response.data;
     }
