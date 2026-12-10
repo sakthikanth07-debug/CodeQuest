@@ -1,4 +1,3 @@
-
 import express from "express";
 
 import {
@@ -8,6 +7,7 @@ import {
     deleteProblem,
     registerStudent,
     loginStudent,
+    logoutStudent,
     getProfile
 } from "../controller/problemController.js";
 
@@ -15,7 +15,6 @@ import validateSchema from "../middleware/validateSchema.js";
 import authMiddleware from "../middleware/authMiddleware.js";
 import upload from "../middleware/upload.js";
 import roleMiddleware from "../middleware/roleMiddleware.js";
-import emitActivity from "../utils/emitActivity.js";
 
 const router = express.Router();
 
@@ -53,5 +52,6 @@ router.delete(
 // AUTHENTICATION ROUTES
 router.post("/login", loginStudent);
 router.post("/register", registerStudent);
+router.post("/logout", logoutStudent);
 
 export default router;

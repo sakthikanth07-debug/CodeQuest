@@ -1,4 +1,3 @@
-
 import winston from "winston";
 import fs from "node:fs";
 import path from "node:path";
@@ -20,7 +19,13 @@ const logger = winston.createLogger({
     ),
 
     transports: [
-        
+        new winston.transports.Console({
+            format: winston.format.combine(
+                winston.format.colorize(),
+                winston.format.simple()
+            )
+        }),
+
         new winston.transports.File({
             filename: path.join(logsDirectory, "combined.log")
         }),

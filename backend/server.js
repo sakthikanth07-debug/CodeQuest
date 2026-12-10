@@ -1,11 +1,13 @@
-
 import dns from "node:dns";
+import dotenv from "dotenv";
 
-dns.setServers(["8.8.8.8", "8.8.4.4"]);
+if (process.platform === "win32") {
+    dns.setServers(["8.8.8.8", "8.8.4.4"]);
+}
 
-import "dotenv/config";
+dotenv.config({ quiet: true });
 
-import app from "./app.js";
+import app, { corsOriginCheck } from "./app.js";
 import { createServer } from "node:http";
 import connectDB from "./config/db.js";
 import { Server } from "socket.io";
@@ -21,7 +23,7 @@ const server = createServer(app);
 // Configure Socket.io
 const io = new Server(server, {
     cors: {
-        origin: "http://localhost:5173",
+        origin: corsOriginCheck,
         credentials: true
     }
 });
@@ -29,27 +31,21 @@ const io = new Server(server, {
 // Authenticate socket connections
 io.use(socketAuth);
 
-
 // Make io accessible inside controllers
 app.set("io", io);
 
 // Socket connection events
-
 io.on("connection", (socket) => {
-
     console.log(`User connected: ${socket.user.name}`);
 
     socket.on("disconnect", () => {
         console.log(`User disconnected: ${socket.user.name}`);
     });
-
 });
-
 
 // Start server
 const startServer = async () => {
     try {
-
         await connectDB();
 
         server.listen(PORT, () => {
@@ -57,15 +53,15 @@ const startServer = async () => {
         });
 
         server.on("error", (error) => {
+            console.error("Server error:", error.message);
             logger.error("Server error", {
                 message: error.message
             });
 
             process.exit(1);
         });
-
     } catch (error) {
-
+        console.error("Server startup failed:", error.message);
         logger.error("Server startup failed", {
             message: error.message
         });

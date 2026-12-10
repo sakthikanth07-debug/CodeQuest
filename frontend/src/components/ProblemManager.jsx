@@ -16,15 +16,19 @@ import {
   AlignLeft,
   AlertTriangle
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import {
   getProblems,
   addProblem,
   updateProblem,
-  deleteProblem
+  deleteProblem,
+  getProfile
 } from '../services/ProblemApi.jsx';
 
 function ProblemManager() {
   const [problems, setProblems] = useState([]);
+  const [currentUser, setCurrentUser] = useState(null);
+  const [authChecked, setAuthChecked] = useState(false);
   const [loadingList, setLoadingList] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
@@ -69,9 +73,15 @@ function ProblemManager() {
     const initFetch = async () => {
       setLoadingList(true);
       try {
-        const data = await getProblems();
+        const [data, profileRes] = await Promise.all([
+          getProblems(),
+          getProfile().catch(() => null)
+        ]);
         if (active) {
           setProblems(Array.isArray(data) ? data : []);
+          setCurrentUser(
+            profileRes ? profileRes.student || profileRes.user || profileRes : null
+          );
         }
       } catch (error) {
         console.error('Error fetching problems:', error);
@@ -82,7 +92,10 @@ function ProblemManager() {
           });
         }
       } finally {
-        if (active) setLoadingList(false);
+        if (active) {
+          setLoadingList(false);
+          setAuthChecked(true);
+        }
       }
     };
     initFetch();
@@ -318,6 +331,27 @@ function ProblemManager() {
           <strong className="text-white">{problems.length}</strong>
         </div>
       </div>
+
+      {authChecked && (!currentUser || currentUser.role !== 'admin') && (
+        <div className="flex flex-col gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs sm:text-sm text-amber-200 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
+            <span>
+              {!currentUser
+                ? 'Sign in with an admin account to create, edit, or delete backend problems.'
+                : `Signed in as "${currentUser.role}". Creating, editing, or deleting backend problems requires an admin role.`}
+            </span>
+          </div>
+          {!currentUser && (
+            <Link
+              to="/login"
+              className="font-semibold text-amber-300 underline underline-offset-4 hover:text-white shrink-0"
+            >
+              Sign in →
+            </Link>
+          )}
+        </div>
+      )}
 
       {/* Status Alert */}
       {statusMessage.text && (

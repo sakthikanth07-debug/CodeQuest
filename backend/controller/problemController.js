@@ -7,6 +7,18 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import emitActivity from "../utils/emitActivity.js";
 
+const getCookieOptions = () => {
+    const isProduction =
+        process.env.NODE_ENV === "production" || process.env.RENDER === "true";
+
+    return {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax",
+        path: "/"
+    };
+};
+
 // REGISTER STUDENT
 export const registerStudent = async (req, res, next) => {
     try {
@@ -14,8 +26,10 @@ export const registerStudent = async (req, res, next) => {
 
         if (
             typeof name !== "string" ||
+            !name.trim() ||
             typeof email !== "string" ||
             typeof department !== "string" ||
+            !department.trim() ||
             typeof password !== "string" ||
             !password ||
             age === undefined ||
@@ -99,20 +113,36 @@ export const loginStudent = async (req, res, next) => {
 );
 
         res.cookie("token", token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "strict",
+            ...getCookieOptions(),
             maxAge: 3600000 * 24
         });
 
         res.status(200).json({
             success: true,
-            message: "Login successful"
+            message: "Login successful",
+            student: {
+                id: student._id,
+                name: student.name,
+                email: student.email,
+                department: student.department,
+                age: student.age,
+                role: student.role
+            }
         });
 
     } catch (error) {
         next(error);
     }
+};
+
+// LOGOUT STUDENT
+export const logoutStudent = (req, res) => {
+    res.clearCookie("token", getCookieOptions());
+
+    res.status(200).json({
+        success: true,
+        message: "Logged out successfully"
+    });
 };
 
 // GET PROFILE

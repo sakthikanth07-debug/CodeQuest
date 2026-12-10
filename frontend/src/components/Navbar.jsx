@@ -1,10 +1,22 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { Menu, X, Sparkles, LogIn, UserPlus, ShieldCheck } from "lucide-react";
-import { getProfile } from "../services/ProblemApi";
+import { Link, useNavigate } from "react-router-dom";
+import {
+    Menu,
+    X,
+    Sparkles,
+    LogIn,
+    LogOut,
+    UserPlus,
+    ShieldCheck,
+    Loader2
+} from "lucide-react";
+import { getProfile, logoutStudent } from "../services/ProblemApi";
+import { disconnectSocket } from "../services/socket";
 
 function Navbar({ onMenuToggle, mobileOpen = false }) {
     const [student, setStudent] = useState(null);
+    const [loggingOut, setLoggingOut] = useState(false);
+    const navigate = useNavigate();
 
     useEffect(() => {
         const checkLogin = async () => {
@@ -18,6 +30,22 @@ function Navbar({ onMenuToggle, mobileOpen = false }) {
 
         checkLogin();
     }, []);
+
+    const handleLogout = async () => {
+        if (loggingOut) return;
+        setLoggingOut(true);
+
+        try {
+            await logoutStudent();
+        } catch (error) {
+            console.error("Logout error:", error);
+        } finally {
+            disconnectSocket();
+            setStudent(null);
+            setLoggingOut(false);
+            navigate("/login", { replace: true });
+        }
+    };
 
     const initial = student?.name?.charAt(0)?.toUpperCase() || "S";
 
@@ -72,7 +100,7 @@ function Navbar({ onMenuToggle, mobileOpen = false }) {
                     </Link>
                 </div>
 
-                {/* Right: Quick AI link + Auth / Student Profile */}
+                {/* Right: Quick AI link + Auth / Student Profile + Logout */}
                 <div className="flex items-center gap-2 sm:gap-3">
                     <Link
                         to="/ai-chat"
@@ -83,28 +111,47 @@ function Navbar({ onMenuToggle, mobileOpen = false }) {
                     </Link>
 
                     {student ? (
-                        <div className="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/80 py-1.5 pl-1.5 pr-3 shadow-inner">
-                            {student.imageurl ? (
-                                <img
-                                    src={student.imageurl}
-                                    alt={student.name || "Student"}
-                                    className="h-8 w-8 rounded-lg object-cover ring-1 ring-blue-500/40"
-                                />
-                            ) : (
-                                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-violet-600 text-sm font-bold text-white shadow-sm">
-                                    {initial}
-                                </div>
-                            )}
+                        <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/80 py-1.5 pl-1.5 pr-3 shadow-inner">
+                                {student.imageurl ? (
+                                    <img
+                                        src={student.imageurl}
+                                        alt={student.name || "Student"}
+                                        className="h-8 w-8 rounded-lg object-cover ring-1 ring-blue-500/40"
+                                    />
+                                ) : (
+                                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-violet-600 text-sm font-bold text-white shadow-sm">
+                                        {initial}
+                                    </div>
+                                )}
 
-                            <div className="hidden sm:flex flex-col leading-tight">
-                                <span className="text-sm font-semibold text-slate-100 max-w-[140px] truncate">
-                                    {student.name || "Student"}
-                                </span>
-                                <span className="flex items-center gap-1 text-[11px] text-slate-400">
-                                    <ShieldCheck className="h-3 w-3 text-emerald-400" />
-                                    {student.department || student.role || "Developer"}
-                                </span>
+                                <div className="hidden sm:flex flex-col leading-tight">
+                                    <span className="text-sm font-semibold text-slate-100 max-w-[140px] truncate">
+                                        {student.name || "Student"}
+                                    </span>
+                                    <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                                        <ShieldCheck className="h-3 w-3 text-emerald-400" />
+                                        {student.department || student.role || "Developer"}
+                                    </span>
+                                </div>
                             </div>
+
+                            <button
+                                type="button"
+                                onClick={handleLogout}
+                                disabled={loggingOut}
+                                aria-label="Logout"
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs sm:text-sm font-semibold text-rose-300 hover:bg-rose-500/20 hover:text-rose-200 transition-colors disabled:opacity-60"
+                            >
+                                {loggingOut ? (
+                                    <Loader2 className="h-4 w-4 animate-spin" />
+                                ) : (
+                                    <LogOut className="h-4 w-4" />
+                                )}
+                                <span className="hidden sm:inline">
+                                    {loggingOut ? "Logging out..." : "Logout"}
+                                </span>
+                            </button>
                         </div>
                     ) : (
                         <div className="flex items-center gap-2">
