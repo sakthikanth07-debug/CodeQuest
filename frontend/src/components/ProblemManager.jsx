@@ -314,26 +314,26 @@ function ProblemManager() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-300">
+          <div className="inline-flex items-center gap-2 rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
             <FolderKanban className="h-3.5 w-3.5" />
             <span>Admin CRUD Console</span>
           </div>
-          <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          <h1 className="mt-2.5 text-2xl font-semibold tracking-tight text-zinc-50">
             Problem Management System
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-zinc-400">
             Create, edit, attach reference diagrams, and manage backend problems.
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/90 px-4 py-2 text-xs font-medium text-slate-300 self-start sm:self-auto tabular-nums">
+        <div className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#12151b] px-3.5 py-2 text-xs font-medium text-zinc-300 self-start sm:self-auto tabular-nums">
           <span>Total Problems:</span>
           <strong className="text-white">{problems.length}</strong>
         </div>
       </div>
 
       {authChecked && (!currentUser || currentUser.role !== 'admin') && (
-        <div className="flex flex-col gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs sm:text-sm text-amber-200 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs sm:text-sm text-amber-200 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
             <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
             <span>
@@ -357,7 +357,7 @@ function ProblemManager() {
       {statusMessage.text && (
         <div
           role={statusMessage.type === 'error' ? 'alert' : 'status'}
-          className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm ${
+          className={`flex items-center justify-between gap-3 rounded-lg border px-4 py-3 text-sm ${
             statusMessage.type === 'error'
               ? 'border-rose-500/30 bg-rose-500/10 text-rose-300'
               : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
@@ -375,7 +375,7 @@ function ProblemManager() {
             type="button"
             onClick={() => setStatusMessage({ type: '', text: '' })}
             aria-label="Dismiss notification"
-            className="text-slate-400 hover:text-white"
+            className="text-zinc-400 hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -385,10 +385,10 @@ function ProblemManager() {
       {/* Add / Update Problem Form */}
       <form
         onSubmit={handleSubmit}
-        className="rounded-2xl border border-slate-800/90 bg-[#0b1120]/90 p-6 shadow-xl space-y-5"
+        className="rounded-xl cq-surface p-6 space-y-5"
       >
-        <div className="flex items-center justify-between border-b border-slate-800/80 pb-4">
-          <h2 className="text-lg font-bold text-white flex items-center gap-2">
+        <div className="flex items-center justify-between border-b border-white/[0.06] pb-4">
+          <h2 className="text-base font-semibold text-zinc-50 flex items-center gap-2">
             {editId ? (
               <>
                 <Pencil className="h-4 w-4 text-amber-400" />
@@ -396,14 +396,14 @@ function ProblemManager() {
               </>
             ) : (
               <>
-                <PlusCircle className="h-4 w-4 text-blue-400" />
+                <PlusCircle className="h-4 w-4 text-emerald-400" />
                 Add Problem
               </>
             )}
           </h2>
 
           {editId && (
-            <span className="rounded-full border border-amber-500/30 bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
+            <span className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-amber-300">
               Editing Mode
             </span>
           )}
@@ -413,9 +413,9 @@ function ProblemManager() {
           <div>
             <label
               htmlFor="pm-title"
-              className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-200"
+              className="mb-1.5 flex items-center gap-2 text-xs font-medium text-zinc-300"
             >
-              <FileText className="h-4 w-4 text-blue-400" />
+              <FileText className="h-3.5 w-3.5 text-emerald-400" />
               Title
             </label>
             <input
@@ -428,16 +428,16 @@ function ProblemManager() {
               required
               minLength="3"
               maxLength="100"
-              className="w-full rounded-xl border border-slate-800 bg-slate-900/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition"
+              className="w-full rounded-lg border border-zinc-800 bg-[#090a0d] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-colors"
             />
           </div>
 
           <div>
             <label
               htmlFor="pm-userid"
-              className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-200"
+              className="mb-1.5 flex items-center gap-2 text-xs font-medium text-zinc-300"
             >
-              <Hash className="h-4 w-4 text-violet-400" />
+              <Hash className="h-3.5 w-3.5 text-cyan-400" />
               User ID
             </label>
             <input
@@ -449,16 +449,16 @@ function ProblemManager() {
               onChange={handleChange}
               min="1"
               required
-              className="w-full rounded-xl border border-slate-800 bg-slate-900/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition"
+              className="w-full rounded-lg border border-zinc-800 bg-[#090a0d] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-colors"
             />
           </div>
 
           <div className="md:col-span-2">
             <label
               htmlFor="pm-body"
-              className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-200"
+              className="mb-1.5 flex items-center gap-2 text-xs font-medium text-zinc-300"
             >
-              <AlignLeft className="h-4 w-4 text-cyan-400" />
+              <AlignLeft className="h-3.5 w-3.5 text-cyan-400" />
               Description
             </label>
             <textarea
@@ -471,7 +471,7 @@ function ProblemManager() {
               minLength="5"
               maxLength="1000"
               rows={4}
-              className="w-full resize-y rounded-xl border border-slate-800 bg-slate-900/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition"
+              className="w-full resize-y rounded-lg border border-zinc-800 bg-[#090a0d] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-colors"
             />
           </div>
 
@@ -479,19 +479,19 @@ function ProblemManager() {
           <div className="md:col-span-2">
             <label
               htmlFor="pm-image"
-              className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-200"
+              className="mb-1.5 flex items-center gap-2 text-xs font-medium text-zinc-300"
             >
-              <ImageIcon className="h-4 w-4 text-emerald-400" />
+              <ImageIcon className="h-3.5 w-3.5 text-emerald-400" />
               Attach Problem Image (Optional)
             </label>
 
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center rounded-xl border border-dashed border-slate-700 bg-slate-900/60 p-4">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center rounded-lg border border-dashed border-zinc-700 bg-[#0d0f13] p-4">
               <div className="flex-1">
                 <label
                   htmlFor="pm-image"
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/90 px-4 py-2 text-xs font-semibold text-slate-200 hover:border-blue-500/50 hover:bg-slate-800 transition-colors"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-zinc-200 hover:border-emerald-500/40 hover:bg-zinc-800 transition-colors"
                 >
-                  <Upload className="h-4 w-4 text-blue-400" />
+                  <Upload className="h-4 w-4 text-emerald-400" />
                   <span>{image ? 'Change Image' : 'Choose Image File'}</span>
                 </label>
                 <input
@@ -502,23 +502,23 @@ function ProblemManager() {
                   onChange={handleImageChange}
                   className="sr-only"
                 />
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-xs text-zinc-500">
                   Supports JPEG, PNG, GIF, WEBP, AVIF up to 5MB.
                 </p>
               </div>
 
               {preview && (
-                <div className="relative inline-flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/90 p-2.5">
+                <div className="relative inline-flex items-center gap-3 rounded-lg border border-white/[0.08] bg-[#12151b] p-2.5">
                   <img
                     src={preview}
                     alt="Problem attachment preview"
-                    className="h-20 w-20 rounded-lg object-cover border border-slate-800"
+                    className="h-20 w-20 rounded-md object-cover border border-zinc-800"
                   />
                   <div className="pr-6">
-                    <p className="text-xs font-semibold text-slate-200">
+                    <p className="text-xs font-semibold text-zinc-200">
                       Image Preview
                     </p>
-                    <p className="text-[11px] text-slate-500 truncate max-w-[140px]">
+                    <p className="text-[11px] text-zinc-500 truncate max-w-[140px]">
                       {image ? image.name : 'Current attachment'}
                     </p>
                   </div>
@@ -526,7 +526,7 @@ function ProblemManager() {
                     type="button"
                     onClick={clearSelectedImage}
                     aria-label="Remove image preview"
-                    className="absolute right-2 top-2 rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+                    className="absolute right-2 top-2 rounded-md p-1 text-zinc-400 hover:bg-zinc-800 hover:text-white"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -536,11 +536,11 @@ function ProblemManager() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 border-t border-slate-800/80 pt-4">
+        <div className="flex flex-wrap items-center gap-3 border-t border-white/[0.06] pt-4">
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 hover:from-blue-500 hover:to-violet-500 transition-all disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 transition-colors disabled:opacity-60"
           >
             {submitting ? (
               <>
@@ -559,7 +559,7 @@ function ProblemManager() {
             <button
               type="button"
               onClick={() => handleCancel(true)}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-sm font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors"
             >
               Cancel
             </button>
@@ -568,38 +568,38 @@ function ProblemManager() {
       </form>
 
       {/* Problems List Toolbar & Table */}
-      <div className="rounded-2xl border border-slate-800/90 bg-[#0b1120]/90 shadow-xl overflow-hidden">
-        <div className="flex flex-col gap-3 border-b border-slate-800 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="rounded-xl cq-surface overflow-hidden">
+        <div className="flex flex-col gap-3 border-b border-white/[0.07] p-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-lg font-bold text-white">Problems List</h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <h2 className="text-base font-semibold text-zinc-50">Problems List</h2>
+            <p className="text-xs text-zinc-400 mt-0.5">
               Search, filter, update, or remove stored problems.
             </p>
           </div>
 
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search title, description, user..."
                 aria-label="Search managed problems"
-                className="w-full sm:w-64 rounded-xl border border-slate-800 bg-slate-900/90 py-2 pl-9 pr-3 text-xs text-white placeholder:text-slate-500 outline-none focus:border-blue-500"
+                className="w-full sm:w-64 rounded-lg border border-zinc-800 bg-[#090a0d] py-2 pl-9 pr-3 text-xs text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-emerald-500"
               />
             </div>
 
-            <div className="flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900/90 p-1">
+            <div className="flex items-center gap-1 rounded-lg border border-zinc-800 bg-[#090a0d] p-1">
               {['All', 'With Image', 'Text Only'].map((filter) => (
                 <button
                   key={filter}
                   type="button"
                   onClick={() => setAttachmentFilter(filter)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+                  className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                     attachmentFilter === filter
-                      ? 'bg-blue-600 text-white'
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'bg-emerald-500 text-zinc-950 font-semibold'
+                      : 'text-zinc-400 hover:text-zinc-200'
                   }`}
                 >
                   {filter}
@@ -610,14 +610,14 @@ function ProblemManager() {
         </div>
 
         {loadingList ? (
-          <div className="flex items-center justify-center gap-2 py-12 text-sm text-slate-400">
-            <Loader2 className="h-5 w-5 animate-spin text-blue-400" />
+          <div className="flex items-center justify-center gap-2 py-12 text-sm text-zinc-400">
+            <Loader2 className="h-5 w-5 animate-spin text-emerald-400" />
             Loading problems...
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-800 bg-slate-900/80 text-xs uppercase tracking-wider text-slate-400">
+              <thead className="border-b border-white/[0.07] bg-[#0d0f13] text-xs uppercase tracking-wider text-zinc-400">
                 <tr>
                   <th className="p-4 font-semibold">Title</th>
                   <th className="p-4 font-semibold">Description</th>
@@ -627,22 +627,22 @@ function ProblemManager() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-slate-800/80">
+              <tbody className="divide-y divide-white/[0.06]">
                 {filteredProblems.map((problem) => (
                   <tr
                     key={problem._id}
-                    className="hover:bg-slate-900/60 transition-colors"
+                    className="hover:bg-white/[0.02] transition-colors"
                   >
-                    <td className="p-4 font-semibold text-white min-w-[160px]">
+                    <td className="p-4 font-semibold text-zinc-100 min-w-[160px]">
                       {problem.title}
                     </td>
 
-                    <td className="p-4 text-slate-400 max-w-sm">
+                    <td className="p-4 text-zinc-400 max-w-sm">
                       <p className="line-clamp-2">{problem.body}</p>
                     </td>
 
                     <td className="p-4 whitespace-nowrap">
-                      <span className="rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-300 tabular-nums">
+                      <span className="rounded-md border border-zinc-800 bg-[#0d0f13] px-2.5 py-1 text-xs font-medium text-zinc-300 tabular-nums">
                         #{problem.userId}
                       </span>
                     </td>
@@ -653,14 +653,14 @@ function ProblemManager() {
                           <img
                             src={problem.attachmentUrl}
                             alt="Problem attachment"
-                            className="h-14 w-14 rounded-lg border border-slate-800 object-cover"
+                            className="h-14 w-14 rounded-md border border-zinc-800 object-cover"
                           />
-                          <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                          <span className="rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
                             Attached
                           </span>
                         </div>
                       ) : (
-                        <span className="rounded-full border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-slate-500">
+                        <span className="rounded-md border border-zinc-800 bg-[#0d0f13] px-2.5 py-1 text-xs text-zinc-500">
                           No attachment
                         </span>
                       )}
@@ -671,7 +671,7 @@ function ProblemManager() {
                         <button
                           type="button"
                           onClick={() => handleEdit(problem)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-1.5 text-xs font-semibold text-blue-300 hover:bg-blue-500/20 transition-colors"
+                          className="inline-flex items-center gap-1.5 rounded-md border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-300 hover:bg-cyan-500/20 transition-colors"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                           Edit
@@ -680,7 +680,7 @@ function ProblemManager() {
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteProblem(problem)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 transition-colors"
+                          className="inline-flex items-center gap-1.5 rounded-md border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-300 hover:bg-rose-500/20 transition-colors"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                           Delete
@@ -692,7 +692,7 @@ function ProblemManager() {
 
                 {filteredProblems.length === 0 && (
                   <tr>
-                    <td colSpan="5" className="p-10 text-center text-slate-400">
+                    <td colSpan="5" className="p-10 text-center text-zinc-400">
                       No problems found
                     </td>
                   </tr>
@@ -706,23 +706,23 @@ function ProblemManager() {
       {/* Delete Confirmation Dialog */}
       {confirmDeleteProblem && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="delete-dialog-title"
         >
-          <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-xl cq-surface p-6">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-400">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-400">
                 <AlertTriangle className="h-5 w-5" />
               </div>
               <div>
-                <h3 id="delete-dialog-title" className="text-lg font-bold text-white">
+                <h3 id="delete-dialog-title" className="text-base font-semibold text-white">
                   Delete Problem?
                 </h3>
-                <p className="mt-1 text-sm text-slate-400">
+                <p className="mt-1 text-sm text-zinc-400">
                   Are you sure you want to delete{' '}
-                  <span className="font-semibold text-slate-200">
+                  <span className="font-semibold text-zinc-200">
                     &quot;{confirmDeleteProblem.title}&quot;
                   </span>
                   ? This action cannot be undone.
@@ -730,12 +730,12 @@ function ProblemManager() {
               </div>
             </div>
 
-            <div className="mt-6 flex justify-end gap-3">
+            <div className="mt-6 flex justify-end gap-2.5">
               <button
                 type="button"
                 onClick={() => setConfirmDeleteProblem(null)}
                 disabled={Boolean(deletingId)}
-                className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition-colors"
+                className="rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-2 text-sm font-medium text-zinc-200 hover:bg-zinc-800 transition-colors"
               >
                 Cancel
               </button>
@@ -743,7 +743,7 @@ function ProblemManager() {
                 type="button"
                 onClick={() => executeDelete(confirmDeleteProblem._id)}
                 disabled={Boolean(deletingId)}
-                className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-500 transition-colors disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-500 transition-colors disabled:opacity-60"
               >
                 {deletingId ? (
                   <>

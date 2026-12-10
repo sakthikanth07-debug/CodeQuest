@@ -83,30 +83,26 @@ function Register() {
     };
 
     return (
-        <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#060913] bg-grid-pattern p-4 sm:p-6 lg:p-10 text-slate-100">
-            {/* Ambient gradient orbs */}
-            <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-violet-600/20 blur-3xl" aria-hidden="true" />
-            <div className="pointer-events-none absolute -bottom-32 left-0 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl" aria-hidden="true" />
-
-            <div className="relative z-10 w-full max-w-4xl overflow-hidden rounded-3xl border border-slate-800/90 bg-slate-950/80 shadow-2xl shadow-black/60 backdrop-blur-xl">
+        <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#090a0d] bg-grid-pattern p-4 sm:p-6 lg:p-10 text-zinc-100">
+            <div className="relative z-10 w-full max-w-4xl overflow-hidden rounded-xl cq-surface">
                 {/* Top Header Banner */}
-                <div className="border-b border-slate-800/80 bg-gradient-to-r from-slate-900/90 via-[#0d1428] to-indigo-950/60 px-6 py-6 sm:px-10">
+                <div className="border-b border-white/[0.08] bg-[#0d0f13] px-6 py-5 sm:px-8">
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-center gap-3">
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-600 shadow-lg shadow-blue-500/25 ring-1 ring-white/15">
-                                <Terminal className="h-5 w-5 text-white" />
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-400/30 bg-emerald-500/15 text-emerald-400">
+                                <Terminal className="h-5 w-5" />
                             </div>
                             <div>
-                                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                                <h1 className="text-xl font-semibold tracking-tight text-white">
                                     CodeQuest Registration
                                 </h1>
-                                <p className="text-xs sm:text-sm text-slate-400">
+                                <p className="text-xs sm:text-sm text-zinc-400">
                                     Register a new student by entering the required details.
                                 </p>
                             </div>
                         </div>
 
-                        <div className="inline-flex items-center gap-1.5 self-start rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300 sm:self-auto">
+                        <div className="inline-flex items-center gap-1.5 self-start rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300 sm:self-auto">
                             <ShieldCheck className="h-3.5 w-3.5" />
                             <span>Student Account</span>
                         </div>
@@ -114,12 +110,12 @@ function Register() {
                 </div>
 
                 {/* Form Content */}
-                <div className="p-6 sm:p-10">
+                <div className="p-6 sm:p-8">
                     <div className="mb-6">
-                        <h2 className="text-lg font-bold text-white">
+                        <h2 className="text-base font-semibold text-white">
                             Create Student Account
                         </h2>
-                        <p className="mt-1 text-sm text-slate-400">
+                        <p className="mt-1 text-sm text-zinc-400">
                             Start practicing DSA problems, earning points, and tracking your growth.
                         </p>
                     </div>
@@ -127,7 +123,7 @@ function Register() {
                     {errorMessage && (
                         <div
                             role="alert"
-                            className="mb-6 flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
+                            className="mb-6 flex items-start gap-2.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-300"
                         >
                             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
                             <span>{errorMessage}</span>
@@ -137,7 +133,7 @@ function Register() {
                     {successMessage && (
                         <div
                             role="status"
-                            className="mb-6 flex flex-col gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300 sm:flex-row sm:items-center sm:justify-between"
+                            className="mb-6 flex flex-col gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-sm text-emerald-300 sm:flex-row sm:items-center sm:justify-between"
                         >
                             <div className="flex items-start gap-2.5">
                                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
@@ -154,16 +150,16 @@ function Register() {
                     )}
 
                     <form onSubmit={handleSubmit}>
-                        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                             <div>
                                 <label
                                     htmlFor="reg-name"
-                                    className="block text-sm font-medium text-slate-300 mb-2"
+                                    className="block text-xs font-medium text-zinc-300 mb-1.5"
                                 >
                                     Student Name
                                 </label>
                                 <div className="relative">
-                                    <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                                    <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
                                     <input
                                         id="reg-name"
                                         onChange={handleChange}
@@ -172,7 +168,7 @@ function Register() {
                                         type="text"
                                         placeholder="Enter your name"
                                         required
-                                        className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-3 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25"
+                                        className="w-full rounded-lg border border-zinc-800 bg-[#090a0d] py-2.5 pl-10 pr-4 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none transition-colors duration-150 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                                     />
                                 </div>
                             </div>
@@ -180,12 +176,12 @@ function Register() {
                             <div>
                                 <label
                                     htmlFor="reg-email"
-                                    className="block text-sm font-medium text-slate-300 mb-2"
+                                    className="block text-xs font-medium text-zinc-300 mb-1.5"
                                 >
                                     Email Address
                                 </label>
                                 <div className="relative">
-                                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
                                     <input
                                         id="reg-email"
                                         onChange={handleChange}
@@ -195,7 +191,7 @@ function Register() {
                                         placeholder="Enter your email"
                                         required
                                         autoComplete="email"
-                                        className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-3 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25"
+                                        className="w-full rounded-lg border border-zinc-800 bg-[#090a0d] py-2.5 pl-10 pr-4 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none transition-colors duration-150 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                                     />
                                 </div>
                             </div>
@@ -203,12 +199,12 @@ function Register() {
                             <div>
                                 <label
                                     htmlFor="reg-department"
-                                    className="block text-sm font-medium text-slate-300 mb-2"
+                                    className="block text-xs font-medium text-zinc-300 mb-1.5"
                                 >
                                     Department
                                 </label>
                                 <div className="relative">
-                                    <Building2 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                                    <Building2 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
                                     <input
                                         id="reg-department"
                                         onChange={handleChange}
@@ -217,7 +213,7 @@ function Register() {
                                         type="text"
                                         placeholder="Enter your department (e.g. CSE)"
                                         required
-                                        className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-3 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25"
+                                        className="w-full rounded-lg border border-zinc-800 bg-[#090a0d] py-2.5 pl-10 pr-4 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none transition-colors duration-150 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                                     />
                                 </div>
                             </div>
@@ -225,12 +221,12 @@ function Register() {
                             <div>
                                 <label
                                     htmlFor="reg-age"
-                                    className="block text-sm font-medium text-slate-300 mb-2"
+                                    className="block text-xs font-medium text-zinc-300 mb-1.5"
                                 >
                                     Age
                                 </label>
                                 <div className="relative">
-                                    <Calendar className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                                    <Calendar className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
                                     <input
                                         id="reg-age"
                                         onChange={handleChange}
@@ -241,7 +237,7 @@ function Register() {
                                         min="18"
                                         max="50"
                                         required
-                                        className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-3 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25"
+                                        className="w-full rounded-lg border border-zinc-800 bg-[#090a0d] py-2.5 pl-10 pr-4 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none transition-colors duration-150 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                                     />
                                 </div>
                             </div>
@@ -249,12 +245,12 @@ function Register() {
                             <div className="md:col-span-2">
                                 <label
                                     htmlFor="reg-password"
-                                    className="block text-sm font-medium text-slate-300 mb-2"
+                                    className="block text-xs font-medium text-zinc-300 mb-1.5"
                                 >
                                     Password
                                 </label>
                                 <div className="relative">
-                                    <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                                    <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
                                     <input
                                         id="reg-password"
                                         onChange={handleChange}
@@ -264,13 +260,13 @@ function Register() {
                                         placeholder="Create a strong password"
                                         required
                                         autoComplete="new-password"
-                                        className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-3 pl-10 pr-11 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25"
+                                        className="w-full rounded-lg border border-zinc-800 bg-[#090a0d] py-2.5 pl-10 pr-11 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none transition-colors duration-150 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                                     />
                                     <button
                                         type="button"
                                         onClick={() => setShowPassword((prev) => !prev)}
                                         aria-label={showPassword ? "Hide password" : "Show password"}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition-colors"
+                                        className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200 transition-colors"
                                     >
                                         {showPassword ? (
                                             <EyeOff className="h-4 w-4" />
@@ -282,12 +278,12 @@ function Register() {
                             </div>
                         </div>
 
-                        <div className="mt-8 flex flex-col gap-4 border-t border-slate-800/80 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="mt-7 flex flex-col gap-4 border-t border-white/[0.07] pt-5 sm:flex-row sm:items-center sm:justify-between">
                             <Button
                                 variant="default"
                                 type="submit"
                                 disabled={loading}
-                                className="h-12 w-full sm:w-auto px-8 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 hover:from-blue-500 hover:via-indigo-500 hover:to-violet-500 transition-all disabled:opacity-60"
+                                className="h-11 w-full sm:w-auto px-7 rounded-lg bg-emerald-500 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 transition-colors duration-150 disabled:opacity-60"
                             >
                                 {loading ? (
                                     <span className="flex items-center justify-center gap-2">
@@ -302,11 +298,11 @@ function Register() {
                                 )}
                             </Button>
 
-                            <p className="text-center text-sm text-slate-400 sm:text-right">
+                            <p className="text-center text-xs text-zinc-400 sm:text-right">
                                 Already have an account?{" "}
                                 <Link
                                     to="/login"
-                                    className="font-semibold text-blue-400 hover:text-blue-300 transition-colors"
+                                    className="font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
                                 >
                                     Sign in
                                 </Link>

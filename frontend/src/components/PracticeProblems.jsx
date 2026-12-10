@@ -78,12 +78,12 @@ function PracticeProblems() {
 
   const difficultyBadge = (difficulty) => {
     if (difficulty === 'Easy') {
-      return 'border-emerald-500/30 bg-emerald-500/15 text-emerald-300'
+      return 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300'
     }
     if (difficulty === 'Medium') {
-      return 'border-amber-500/30 bg-amber-500/15 text-amber-300'
+      return 'border-amber-500/25 bg-amber-500/10 text-amber-300'
     }
-    return 'border-rose-500/30 bg-rose-500/15 text-rose-300'
+    return 'border-rose-500/25 bg-rose-500/10 text-rose-300'
   }
 
   const clearFilters = () => {
@@ -97,21 +97,21 @@ function PracticeProblems() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-300">
+          <div className="inline-flex items-center gap-2 rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
             <Code2 className="h-3.5 w-3.5" />
             <span>Curated &amp; Custom Challenges</span>
           </div>
-          <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          <h1 className="mt-2.5 text-2xl font-semibold tracking-tight text-zinc-50">
             Practice Problems
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-zinc-400">
             Filter by difficulty or topic and sharpen your algorithmic problem solving.
           </p>
         </div>
 
         <Link
           to="/add-problem"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 hover:from-blue-500 hover:to-violet-500 transition-all self-start sm:self-auto"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 transition-colors self-start sm:self-auto"
         >
           <Plus className="h-4 w-4" />
           Add Problem
@@ -119,25 +119,25 @@ function PracticeProblems() {
       </div>
 
       {/* Filter & Search Toolbar */}
-      <div className="rounded-2xl border border-slate-800/90 bg-[#0b1120]/90 p-4 sm:p-5 shadow-lg space-y-4">
+      <div className="rounded-xl cq-surface p-4 sm:p-5 space-y-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           {/* Search Input */}
           <div className="relative flex-1 max-w-xl">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search problems by title, topic, or description..."
               aria-label="Search practice problems"
-              className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pl-10 pr-9 text-sm text-white placeholder:text-slate-500 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition"
+              className="w-full rounded-lg border border-zinc-800 bg-[#090a0d] py-2 pl-10 pr-9 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-colors"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -146,16 +146,16 @@ function PracticeProblems() {
 
           {/* Difficulty Pills + View Switcher */}
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900/90 p-1">
+            <div className="flex items-center gap-1 rounded-lg border border-zinc-800 bg-[#090a0d] p-1">
               {difficulties.map((level) => (
                 <button
                   key={level}
                   type="button"
                   onClick={() => setSelectedDifficulty(level)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+                  className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                     selectedDifficulty === level
-                      ? 'bg-blue-600 text-white shadow-sm'
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'bg-emerald-500 text-zinc-950 font-semibold'
+                      : 'text-zinc-400 hover:text-zinc-100'
                   }`}
                 >
                   {level}
@@ -163,15 +163,15 @@ function PracticeProblems() {
               ))}
             </div>
 
-            <div className="flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900/90 p-1">
+            <div className="flex items-center gap-1 rounded-lg border border-zinc-800 bg-[#090a0d] p-1">
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
                 aria-label="Grid view"
-                className={`rounded-lg p-1.5 transition-colors ${
+                className={`rounded-md p-1.5 transition-colors ${
                   viewMode === 'grid'
-                    ? 'bg-slate-800 text-blue-400'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-zinc-800 text-emerald-400'
+                    : 'text-zinc-400 hover:text-zinc-200'
                 }`}
               >
                 <LayoutGrid className="h-4 w-4" />
@@ -180,10 +180,10 @@ function PracticeProblems() {
                 type="button"
                 onClick={() => setViewMode('table')}
                 aria-label="Table view"
-                className={`rounded-lg p-1.5 transition-colors ${
+                className={`rounded-md p-1.5 transition-colors ${
                   viewMode === 'table'
-                    ? 'bg-slate-800 text-blue-400'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-zinc-800 text-emerald-400'
+                    : 'text-zinc-400 hover:text-zinc-200'
                 }`}
               >
                 <List className="h-4 w-4" />
@@ -193,9 +193,9 @@ function PracticeProblems() {
         </div>
 
         {/* Category / Topic Filter Row */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 mr-1">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 mr-1">
               <SlidersHorizontal className="h-3.5 w-3.5" />
               Topics:
             </span>
@@ -204,10 +204,10 @@ function PracticeProblems() {
                 key={topic}
                 type="button"
                 onClick={() => setSelectedTopic(topic)}
-                className={`rounded-full border px-3 py-1 text-xs font-medium transition-all ${
+                className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
                   selectedTopic === topic
-                    ? 'border-violet-500/50 bg-violet-500/20 text-violet-200'
-                    : 'border-slate-800 bg-slate-900/70 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                    ? 'border-cyan-500/40 bg-cyan-500/15 text-cyan-200'
+                    : 'border-zinc-800 bg-[#0d0f13] text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
                 }`}
               >
                 {topic}
@@ -215,40 +215,40 @@ function PracticeProblems() {
             ))}
           </div>
 
-          <span className="text-xs text-slate-400 tabular-nums">
-            Showing <strong className="text-slate-200">{filteredProblems.length}</strong> of {problems.length} problems
+          <span className="text-xs text-zinc-400 tabular-nums">
+            Showing <strong className="text-zinc-200">{filteredProblems.length}</strong> of {problems.length} problems
           </span>
         </div>
       </div>
 
       {/* Problem Cards / Table / Empty State */}
       {filteredProblems.length === 0 ? (
-        <div className="rounded-2xl border border-slate-800/90 bg-[#0b1120]/90 p-12 text-center shadow-lg">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-800 bg-slate-900 text-slate-400">
-            <Search className="h-6 w-6" />
+        <div className="rounded-xl cq-surface p-12 text-center">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg border border-zinc-800 bg-[#0d0f13] text-zinc-400">
+            <Search className="h-5 w-5" />
           </div>
-          <h2 className="text-lg font-bold text-white">No matching problems</h2>
-          <p className="mt-1 text-sm text-slate-400">
+          <h2 className="text-base font-semibold text-white">No matching problems</h2>
+          <p className="mt-1 text-sm text-zinc-400">
             Try adjusting your search query or clearing your active filters.
           </p>
           <button
             type="button"
             onClick={clearFilters}
-            className="mt-5 rounded-xl border border-blue-500/30 bg-blue-500/15 px-4 py-2 text-sm font-semibold text-blue-300 hover:bg-blue-500/25 transition-colors"
+            className="mt-5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors"
           >
             Reset Filters
           </button>
         </div>
       ) : viewMode === 'grid' ? (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {filteredProblems.map((problem) => (
             <TaskCard key={problem.id} {...problem} />
           ))}
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-slate-800/90 bg-[#0b1120]/90 shadow-lg">
+        <div className="overflow-x-auto rounded-xl cq-surface">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-800 bg-slate-900/80 text-xs uppercase tracking-wider text-slate-400">
+            <thead className="border-b border-white/[0.07] bg-[#0d0f13] text-xs uppercase tracking-wider text-zinc-400">
               <tr>
                 <th className="px-5 py-3.5 font-semibold">Problem</th>
                 <th className="px-5 py-3.5 font-semibold">Topic</th>
@@ -256,30 +256,30 @@ function PracticeProblems() {
                 <th className="px-5 py-3.5 font-semibold">Description</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/80">
+            <tbody className="divide-y divide-white/[0.06]">
               {filteredProblems.map((problem) => (
                 <tr
                   key={problem.id}
-                  className="hover:bg-slate-900/60 transition-colors"
+                  className="hover:bg-white/[0.02] transition-colors"
                 >
-                  <td className="px-5 py-4 font-semibold text-white whitespace-nowrap">
+                  <td className="px-5 py-4 font-semibold text-zinc-100 whitespace-nowrap">
                     {problem.title}
                   </td>
                   <td className="px-5 py-4 whitespace-nowrap">
-                    <span className="rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-300">
+                    <span className="rounded-md border border-zinc-800 bg-[#0d0f13] px-2.5 py-1 text-xs font-medium text-zinc-300">
                       {problem.topic}
                     </span>
                   </td>
                   <td className="px-5 py-4 whitespace-nowrap">
                     <span
-                      className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold ${difficultyBadge(
+                      className={`inline-flex rounded-md border px-2 py-0.5 text-xs font-medium ${difficultyBadge(
                         problem.difficulty
                       )}`}
                     >
                       {problem.difficulty}
                     </span>
                   </td>
-                  <td className="px-5 py-4 text-slate-400 max-w-md">
+                  <td className="px-5 py-4 text-zinc-400 max-w-md">
                     {problem.description}
                   </td>
                 </tr>

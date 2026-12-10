@@ -65,13 +65,13 @@ const CodingChallenges = () => {
   }
 
   return (
-    <div className="rounded-2xl border border-slate-800/90 bg-[#0b1120]/90 p-6 shadow-xl space-y-5">
+    <div className="rounded-xl cq-surface p-6 space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
             Coding Challenges
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-zinc-400">
             Manage your coding challenges in CodeQuest.
           </p>
         </div>
@@ -80,7 +80,7 @@ const CodingChallenges = () => {
           type="button"
           onClick={getChallenges}
           disabled={loading}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md hover:from-blue-500 hover:to-violet-500 transition-all disabled:opacity-60 self-start sm:self-auto"
+          className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 transition-colors disabled:opacity-60 self-start sm:self-auto"
         >
           {loading ? (
             <Loader2 className="h-4 w-4 animate-spin" />
@@ -94,7 +94,7 @@ const CodingChallenges = () => {
       {errorMsg && (
         <div
           role="alert"
-          className="flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
+          className="flex items-center gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
         >
           <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
           <span>{errorMsg}</span>
@@ -107,13 +107,13 @@ const CodingChallenges = () => {
           placeholder="Enter challenge title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          className="flex-1 rounded-xl border border-slate-800 bg-slate-900/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+          className="flex-1 rounded-lg border border-zinc-800 bg-[#090a0d] px-4 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
         />
 
         <button
           type="button"
           onClick={addChallenge}
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/15 px-5 py-3 text-sm font-semibold text-emerald-300 hover:bg-emerald-500/25 transition-colors"
+          className="inline-flex items-center justify-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors"
         >
           <Plus className="h-4 w-4" />
           Add Challenge
@@ -121,8 +121,8 @@ const CodingChallenges = () => {
       </div>
 
       {challenges.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/40 p-8 text-center text-sm text-slate-400">
-          <Code2 className="mx-auto mb-2 h-6 w-6 text-slate-500" />
+        <div className="rounded-lg border border-dashed border-zinc-800 bg-[#0d0f13] p-8 text-center text-sm text-zinc-400">
+          <Code2 className="mx-auto mb-2 h-6 w-6 text-zinc-500" />
           Click &quot;Get Challenges&quot; or add a new challenge above.
         </div>
       ) : (
@@ -130,12 +130,12 @@ const CodingChallenges = () => {
           {challenges.map((challenge) => (
             <li
               key={challenge.id}
-              className="rounded-xl border border-slate-800/90 bg-slate-900/60 p-4 hover:border-blue-500/40 transition-colors"
+              className="rounded-lg border border-white/[0.07] bg-[#0d0f13] p-4 hover:border-emerald-500/35 transition-colors"
             >
-              <h2 className="font-semibold capitalize text-white">
+              <h2 className="font-semibold capitalize text-zinc-100">
                 {challenge.title}
               </h2>
-              <p className="mt-1.5 text-sm text-slate-400">
+              <p className="mt-1.5 text-sm text-zinc-400">
                 {challenge.body}
               </p>
             </li>

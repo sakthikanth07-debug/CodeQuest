@@ -27,7 +27,7 @@ function Layout() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#060913] text-slate-100 overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-[#090a0d] text-zinc-100 overflow-x-hidden">
       <Navbar
         mobileOpen={mobileSidebarOpen}
         onMenuToggle={() => setMobileSidebarOpen((prev) => !prev)}
@@ -42,15 +42,6 @@ function Layout() {
         />
 
         <div className="relative flex flex-1 flex-col min-w-0 bg-grid-pattern">
-          {/* Subtle ambient radial gradients */}
-          <div
-            className="pointer-events-none fixed inset-0 overflow-hidden"
-            aria-hidden="true"
-          >
-            <div className="absolute -top-40 right-0 h-96 w-96 rounded-full bg-blue-600/8 blur-3xl" />
-            <div className="absolute bottom-0 left-1/3 h-96 w-96 rounded-full bg-violet-600/8 blur-3xl" />
-          </div>
-
           <main className="relative z-10 flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
             <div className="mx-auto w-full max-w-7xl">
               <Outlet />

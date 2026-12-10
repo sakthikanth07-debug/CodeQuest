@@ -50,15 +50,15 @@ function Navbar({ onMenuToggle, mobileOpen = false }) {
     const initial = student?.name?.charAt(0)?.toUpperCase() || "S";
 
     return (
-        <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080d1a]/85 backdrop-blur-xl">
-            <div className="flex h-16 items-center justify-between px-4 sm:px-6">
+        <header className="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-[#0d0f13]">
+            <div className="flex h-15 items-center justify-between px-4 sm:px-6">
                 {/* Left: Mobile drawer trigger + Brand */}
                 <div className="flex items-center gap-3 min-w-0">
                     <button
                         type="button"
                         onClick={onMenuToggle}
                         aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-                        className="inline-flex md:hidden items-center justify-center rounded-xl border border-slate-800 bg-slate-900/90 p-2 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
+                        className="inline-flex md:hidden items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 p-2 text-zinc-300 hover:border-zinc-700 hover:bg-zinc-800 hover:text-white transition-colors duration-150"
                     >
                         {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
                     </button>
@@ -67,11 +67,11 @@ function Navbar({ onMenuToggle, mobileOpen = false }) {
                         to="/dashboard"
                         className="group flex items-center gap-3 min-w-0 focus:outline-none"
                     >
-                        <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-600 shadow-lg shadow-blue-500/25 ring-1 ring-white/15 transition-transform duration-200 group-hover:scale-105">
+                        <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-400/30 bg-emerald-500/15 text-emerald-400 shadow-sm transition-colors duration-150 group-hover:border-emerald-400/50 group-hover:bg-emerald-500/20">
                             <svg
                                 viewBox="0 0 24 24"
                                 fill="none"
-                                className="h-5 w-5 text-white"
+                                className="h-5 w-5"
                                 aria-hidden="true"
                             >
                                 <path
@@ -86,14 +86,14 @@ function Navbar({ onMenuToggle, mobileOpen = false }) {
 
                         <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                                <h1 className="truncate text-lg sm:text-xl font-bold tracking-tight text-white">
-                                    Code<span className="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">Quest</span>
+                                <h1 className="truncate text-lg font-semibold tracking-tight text-zinc-50">
+                                    Code<span className="text-emerald-400">Quest</span>
                                 </h1>
-                                <span className="hidden lg:inline-flex items-center rounded-full border border-blue-500/30 bg-blue-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-blue-300">
+                                <span className="hidden lg:inline-flex items-center rounded-md border border-emerald-500/25 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
                                     Pro
                                 </span>
                             </div>
-                            <p className="hidden sm:block truncate text-xs text-slate-400">
+                            <p className="hidden sm:block truncate text-[11px] text-zinc-400">
                                 Smart Coding Practice &amp; Progress Tracking
                             </p>
                         </div>
@@ -101,10 +101,10 @@ function Navbar({ onMenuToggle, mobileOpen = false }) {
                 </div>
 
                 {/* Right: Quick AI link + Auth / Student Profile + Logout */}
-                <div className="flex items-center gap-2 sm:gap-3">
+                <div className="flex items-center gap-2 sm:gap-2.5">
                     <Link
                         to="/ai-chat"
-                        className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-violet-500/30 bg-violet-500/10 px-3 py-1.5 text-xs font-medium text-violet-300 hover:bg-violet-500/20 hover:text-violet-200 transition-colors"
+                        className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/25 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-300 hover:border-cyan-400/40 hover:bg-cyan-500/15 hover:text-cyan-200 transition-colors duration-150"
                     >
                         <Sparkles className="h-3.5 w-3.5" />
                         <span>AI Tutor</span>
@@ -112,24 +112,24 @@ function Navbar({ onMenuToggle, mobileOpen = false }) {
 
                     {student ? (
                         <div className="flex items-center gap-2">
-                            <div className="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/80 py-1.5 pl-1.5 pr-3 shadow-inner">
+                            <div className="flex items-center gap-2.5 rounded-lg border border-zinc-800 bg-[#12151b] py-1 pl-1.5 pr-3">
                                 {student.imageurl ? (
                                     <img
                                         src={student.imageurl}
                                         alt={student.name || "Student"}
-                                        className="h-8 w-8 rounded-lg object-cover ring-1 ring-blue-500/40"
+                                        className="h-7 w-7 rounded-md object-cover ring-1 ring-emerald-500/35"
                                     />
                                 ) : (
-                                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-violet-600 text-sm font-bold text-white shadow-sm">
+                                    <div className="flex h-7 w-7 items-center justify-center rounded-md bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold text-emerald-300">
                                         {initial}
                                     </div>
                                 )}
 
                                 <div className="hidden sm:flex flex-col leading-tight">
-                                    <span className="text-sm font-semibold text-slate-100 max-w-[140px] truncate">
+                                    <span className="text-xs font-semibold text-zinc-100 max-w-[140px] truncate">
                                         {student.name || "Student"}
                                     </span>
-                                    <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                                    <span className="flex items-center gap-1 text-[11px] text-zinc-400">
                                         <ShieldCheck className="h-3 w-3 text-emerald-400" />
                                         {student.department || student.role || "Developer"}
                                     </span>
@@ -141,12 +141,12 @@ function Navbar({ onMenuToggle, mobileOpen = false }) {
                                 onClick={handleLogout}
                                 disabled={loggingOut}
                                 aria-label="Logout"
-                                className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs sm:text-sm font-semibold text-rose-300 hover:bg-rose-500/20 hover:text-rose-200 transition-colors disabled:opacity-60"
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-rose-300 transition-colors duration-150 disabled:opacity-60"
                             >
                                 {loggingOut ? (
-                                    <Loader2 className="h-4 w-4 animate-spin" />
+                                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
                                 ) : (
-                                    <LogOut className="h-4 w-4" />
+                                    <LogOut className="h-3.5 w-3.5" />
                                 )}
                                 <span className="hidden sm:inline">
                                     {loggingOut ? "Logging out..." : "Logout"}
@@ -157,17 +157,17 @@ function Navbar({ onMenuToggle, mobileOpen = false }) {
                         <div className="flex items-center gap-2">
                             <Link
                                 to="/login"
-                                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/80 px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-slate-200 hover:border-slate-600 hover:bg-slate-800 hover:text-white transition-all"
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs sm:text-sm font-medium text-zinc-200 hover:border-zinc-700 hover:bg-zinc-800 hover:text-white transition-colors duration-150"
                             >
-                                <LogIn className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-blue-400" />
+                                <LogIn className="h-3.5 w-3.5 text-emerald-400" />
                                 <span>Login</span>
                             </Link>
 
                             <Link
                                 to="/register"
-                                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-md shadow-blue-600/20 hover:from-blue-500 hover:to-violet-500 transition-all"
+                                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs sm:text-sm font-semibold text-zinc-950 hover:bg-emerald-400 transition-colors duration-150"
                             >
-                                <UserPlus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                                <UserPlus className="h-3.5 w-3.5" />
                                 <span>Register</span>
                             </Link>
                         </div>

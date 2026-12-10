@@ -94,14 +94,14 @@ function AIChat() {
             {/* Header */}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-300">
+                    <div className="inline-flex items-center gap-2 rounded-md border border-cyan-500/25 bg-cyan-500/10 px-2.5 py-1 text-xs font-medium text-cyan-300">
                         <Sparkles className="h-3.5 w-3.5" />
                         <span>Powered by Gemini AI</span>
                     </div>
-                    <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                    <h1 className="mt-2.5 text-2xl font-semibold tracking-tight text-zinc-50">
                         CodeQuest AI Assistant
                     </h1>
-                    <p className="mt-1 text-sm text-slate-400">
+                    <p className="mt-1 text-sm text-zinc-400">
                         Your personal assistant for programming and problem solving.
                     </p>
                 </div>
@@ -111,7 +111,7 @@ function AIChat() {
                         type="button"
                         onClick={handleClear}
                         disabled={loading}
-                        className="inline-flex items-center gap-1.5 self-start rounded-xl border border-slate-800 bg-slate-900/90 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:border-rose-500/40 hover:text-rose-300 transition-colors disabled:opacity-50 sm:self-auto"
+                        className="inline-flex items-center gap-1.5 self-start rounded-lg border border-zinc-800 bg-[#12151b] px-3.5 py-2 text-xs font-medium text-zinc-300 hover:border-rose-500/40 hover:text-rose-300 transition-colors disabled:opacity-50 sm:self-auto"
                     >
                         <Trash2 className="h-3.5 w-3.5" />
                         Clear Chat
@@ -120,18 +120,18 @@ function AIChat() {
             </div>
 
             {/* Chat Surface */}
-            <div className="flex flex-col overflow-hidden rounded-2xl border border-slate-800/90 bg-[#0b1120]/95 shadow-2xl h-[calc(100vh-16rem)] min-h-[480px]">
+            <div className="flex flex-col overflow-hidden rounded-xl cq-surface h-[calc(100vh-16rem)] min-h-[480px]">
                 {/* Messages Viewport */}
                 <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
                     {messages.length === 0 ? (
                         <div className="flex h-full flex-col items-center justify-center text-center px-4">
-                            <div className="relative mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-violet-500/30 bg-gradient-to-br from-blue-600/20 to-violet-600/20 text-violet-300 shadow-lg shadow-violet-500/10">
-                                <Terminal className="h-8 w-8" />
+                            <div className="relative mb-5 flex h-14 w-14 items-center justify-center rounded-xl border border-cyan-500/25 bg-cyan-500/10 text-cyan-300">
+                                <Terminal className="h-7 w-7" />
                             </div>
-                            <h2 className="text-lg font-bold text-white">
+                            <h2 className="text-base font-semibold text-white">
                                 Start a New Coding Conversation
                             </h2>
-                            <p className="mt-1.5 max-w-md text-sm text-slate-400">
+                            <p className="mt-1.5 max-w-md text-sm text-zinc-400">
                                 Ask for algorithm explanations, complexity analysis, debugging help, or interview prep tips.
                             </p>
 
@@ -141,7 +141,7 @@ function AIChat() {
                                         key={prompt}
                                         type="button"
                                         onClick={() => sendText(prompt)}
-                                        className="rounded-xl border border-slate-800 bg-slate-900/90 px-3.5 py-2 text-xs font-medium text-slate-300 hover:border-blue-500/40 hover:bg-slate-800 hover:text-white transition-all"
+                                        className="rounded-lg border border-zinc-800 bg-[#0d0f13] px-3.5 py-2 text-xs font-medium text-zinc-300 hover:border-emerald-500/35 hover:text-white transition-colors"
                                     >
                                         {prompt}
                                     </button>
@@ -160,10 +160,10 @@ function AIChat() {
                                         }`}
                                     >
                                         <div
-                                            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border ${
+                                            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${
                                                 isUser
-                                                    ? "border-blue-500/40 bg-blue-600 text-white"
-                                                    : "border-violet-500/30 bg-violet-500/15 text-violet-300"
+                                                    ? "border-emerald-500/35 bg-emerald-500/15 text-emerald-300"
+                                                    : "border-cyan-500/30 bg-cyan-500/10 text-cyan-300"
                                             }`}
                                         >
                                             {isUser ? (
@@ -174,14 +174,14 @@ function AIChat() {
                                         </div>
 
                                         <div
-                                            className={`group relative max-w-[85%] sm:max-w-[78%] rounded-2xl px-4 py-3 shadow-md ${
+                                            className={`group relative max-w-[85%] sm:max-w-[78%] rounded-xl px-4 py-3 ${
                                                 isUser
-                                                    ? "bg-gradient-to-br from-blue-600 to-indigo-600 text-white"
-                                                    : "border border-slate-800 bg-slate-900/95 text-slate-100"
+                                                    ? "border border-emerald-500/30 bg-emerald-500/12 text-zinc-100"
+                                                    : "border border-white/[0.07] bg-[#0d0f13] text-zinc-100"
                                             }`}
                                         >
                                             <div className="mb-1.5 flex items-center justify-between gap-4">
-                                                <p className="text-[11px] font-semibold uppercase tracking-wider opacity-75">
+                                                <p className={`text-[11px] font-semibold uppercase tracking-wider ${isUser ? "text-emerald-300" : "text-cyan-300"}`}>
                                                     {isUser ? "You" : "CodeQuest AI"}
                                                 </p>
 
@@ -190,7 +190,7 @@ function AIChat() {
                                                         type="button"
                                                         onClick={() => handleCopy(msg.text, index)}
                                                         aria-label="Copy AI response"
-                                                        className="rounded-md p-1 text-slate-400 opacity-70 hover:bg-slate-800 hover:text-white hover:opacity-100 transition"
+                                                        className="rounded-md p-1 text-zinc-400 opacity-75 hover:bg-zinc-800 hover:text-white hover:opacity-100 transition-colors"
                                                     >
                                                         {copiedIndex === index ? (
                                                             <Check className="h-3.5 w-3.5 text-emerald-400" />
@@ -216,7 +216,7 @@ function AIChat() {
                                             key={prompt}
                                             type="button"
                                             onClick={() => sendText(prompt)}
-                                            className="rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-blue-500/40 hover:bg-slate-800 hover:text-white transition-all"
+                                            className="rounded-lg border border-zinc-800 bg-[#0d0f13] px-3 py-1.5 text-xs font-medium text-zinc-300 hover:border-emerald-500/35 hover:text-white transition-colors"
                                         >
                                             {prompt}
                                         </button>
@@ -226,11 +226,11 @@ function AIChat() {
 
                             {loading && (
                                 <div className="flex items-start gap-3">
-                                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-violet-500/30 bg-violet-500/15 text-violet-300">
+                                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-cyan-300">
                                         <Bot className="h-4 w-4" />
                                     </div>
-                                    <div className="flex items-center gap-2 rounded-2xl border border-slate-800 bg-slate-900/95 px-4 py-3 text-sm text-slate-300">
-                                        <Loader2 className="h-4 w-4 animate-spin text-violet-400" />
+                                    <div className="flex items-center gap-2 rounded-xl border border-white/[0.07] bg-[#0d0f13] px-4 py-3 text-sm text-zinc-300">
+                                        <Loader2 className="h-4 w-4 animate-spin text-emerald-400" />
                                         <span>CodeQuest AI is thinking...</span>
                                     </div>
                                 </div>
@@ -243,7 +243,7 @@ function AIChat() {
                 {/* Input Bar */}
                 <form
                     onSubmit={handleSend}
-                    className="border-t border-slate-800/90 bg-slate-950/80 p-3 sm:p-4"
+                    className="border-t border-white/[0.07] bg-[#0d0f13] p-3 sm:p-4"
                 >
                     <div className="flex items-end gap-2.5">
                         <textarea
@@ -258,13 +258,13 @@ function AIChat() {
                             placeholder="Ask your coding question... (Press Enter to send, Shift+Enter for new line)"
                             aria-label="Message CodeQuest AI"
                             rows={2}
-                            className="flex-1 resize-none rounded-xl border border-slate-800 bg-slate-900/90 p-3 text-sm text-white placeholder:text-slate-500 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition"
+                            className="flex-1 resize-none rounded-lg border border-zinc-800 bg-[#090a0d] p-3 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-colors"
                         />
 
                         <button
                             type="submit"
                             disabled={loading || !message.trim()}
-                            className="inline-flex h-[54px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 hover:from-blue-500 hover:to-violet-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                            className="inline-flex h-[54px] items-center justify-center gap-2 rounded-lg bg-emerald-500 px-5 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                         >
                             {loading ? (
                                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -279,7 +279,7 @@ function AIChat() {
                 </form>
             </div>
 
-            <p className="text-xs text-slate-500 text-center">
+            <p className="text-xs text-zinc-500 text-center">
                 AI-generated answers may contain mistakes. Verify important code before using it.
             </p>
         </div>

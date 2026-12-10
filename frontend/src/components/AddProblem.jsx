@@ -79,23 +79,23 @@ function AddProblem() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+          <div className="inline-flex items-center gap-2 rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
             <PlusCircle className="h-3.5 w-3.5" />
             <span>Create Challenge</span>
           </div>
-          <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          <h1 className="mt-2.5 text-2xl font-semibold tracking-tight text-zinc-50">
             Add Practice Problem
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-zinc-400">
             Add a new coding problem to your practice collection.
           </p>
         </div>
 
         <Link
           to="/problems"
-          className="inline-flex items-center gap-1.5 self-start rounded-xl border border-slate-800 bg-slate-900/90 px-3.5 py-2 text-xs font-medium text-slate-300 hover:border-slate-700 hover:text-white transition-colors sm:self-auto"
+          className="inline-flex items-center gap-1.5 self-start rounded-lg border border-zinc-800 bg-[#12151b] px-3.5 py-2 text-xs font-medium text-zinc-300 hover:border-zinc-700 hover:text-white transition-colors sm:self-auto"
         >
-          <Sparkles className="h-3.5 w-3.5 text-violet-400" />
+          <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
           Need image upload? Open Problem Manager
         </Link>
       </div>
@@ -107,12 +107,12 @@ function AddProblem() {
           if (success) setSuccess(false)
           if (submitError) setSubmitError('')
         }}
-        className="rounded-2xl border border-slate-800/90 bg-[#0b1120]/90 p-6 sm:p-8 shadow-xl space-y-6"
+        className="rounded-xl cq-surface p-6 sm:p-8 space-y-5"
       >
         {submitError && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
+            className="flex items-start gap-2.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
             <span>{submitError}</span>
@@ -122,7 +122,7 @@ function AddProblem() {
         {success && (
           <div
             role="status"
-            className="flex flex-col gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
@@ -143,19 +143,19 @@ function AddProblem() {
           <div className="sm:col-span-2">
             <label
               htmlFor="problem-title"
-              className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-200"
+              className="mb-1.5 flex items-center gap-2 text-xs font-medium text-zinc-300"
             >
-              <FileText className="h-4 w-4 text-blue-400" />
+              <FileText className="h-3.5 w-3.5 text-emerald-400" />
               Problem Title
             </label>
             <input
               id="problem-title"
               {...register('title')}
               placeholder="Enter problem title (e.g. Merge Intervals)"
-              className={`w-full rounded-xl border bg-slate-900/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition focus:ring-2 ${
+              className={`w-full rounded-lg border bg-[#090a0d] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none transition-colors focus:ring-2 ${
                 errors.title
                   ? 'border-rose-500/60 focus:border-rose-500 focus:ring-rose-500/20'
-                  : 'border-slate-800 focus:border-blue-500 focus:ring-blue-500/20'
+                  : 'border-zinc-800 focus:border-emerald-500 focus:ring-emerald-500/20'
               }`}
             />
             {errors.title?.message && (
@@ -170,19 +170,19 @@ function AddProblem() {
           <div>
             <label
               htmlFor="problem-topic"
-              className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-200"
+              className="mb-1.5 flex items-center gap-2 text-xs font-medium text-zinc-300"
             >
-              <Tag className="h-4 w-4 text-violet-400" />
+              <Tag className="h-3.5 w-3.5 text-cyan-400" />
               Topic
             </label>
             <input
               id="problem-topic"
               {...register('topic')}
               placeholder="Example: Arrays, Strings, Trees"
-              className={`w-full rounded-xl border bg-slate-900/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition focus:ring-2 ${
+              className={`w-full rounded-lg border bg-[#090a0d] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none transition-colors focus:ring-2 ${
                 errors.topic
                   ? 'border-rose-500/60 focus:border-rose-500 focus:ring-rose-500/20'
-                  : 'border-slate-800 focus:border-blue-500 focus:ring-blue-500/20'
+                  : 'border-zinc-800 focus:border-emerald-500 focus:ring-emerald-500/20'
               }`}
             />
             {errors.topic?.message && (
@@ -197,30 +197,30 @@ function AddProblem() {
           <div>
             <label
               htmlFor="problem-difficulty"
-              className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-200"
+              className="mb-1.5 flex items-center gap-2 text-xs font-medium text-zinc-300"
             >
-              <Gauge className="h-4 w-4 text-amber-400" />
+              <Gauge className="h-3.5 w-3.5 text-amber-400" />
               Difficulty
             </label>
             <select
               id="problem-difficulty"
               {...register('difficulty')}
-              className={`w-full rounded-xl border bg-slate-900/90 px-4 py-3 text-sm text-white outline-none transition focus:ring-2 ${
+              className={`w-full rounded-lg border bg-[#090a0d] px-3.5 py-2.5 text-sm text-zinc-100 outline-none transition-colors focus:ring-2 ${
                 errors.difficulty
                   ? 'border-rose-500/60 focus:border-rose-500 focus:ring-rose-500/20'
-                  : 'border-slate-800 focus:border-blue-500 focus:ring-blue-500/20'
+                  : 'border-zinc-800 focus:border-emerald-500 focus:ring-emerald-500/20'
               }`}
             >
-              <option value="" className="bg-slate-900 text-slate-400">
+              <option value="" className="bg-[#12151b] text-zinc-400">
                 Select difficulty
               </option>
-              <option value="Easy" className="bg-slate-900 text-emerald-300">
+              <option value="Easy" className="bg-[#12151b] text-emerald-300">
                 Easy
               </option>
-              <option value="Medium" className="bg-slate-900 text-amber-300">
+              <option value="Medium" className="bg-[#12151b] text-amber-300">
                 Medium
               </option>
-              <option value="Hard" className="bg-slate-900 text-rose-300">
+              <option value="Hard" className="bg-[#12151b] text-rose-300">
                 Hard
               </option>
             </select>
@@ -234,15 +234,15 @@ function AddProblem() {
 
           {/* Description */}
           <div className="sm:col-span-2">
-            <div className="mb-2 flex items-center justify-between">
+            <div className="mb-1.5 flex items-center justify-between">
               <label
                 htmlFor="problem-description"
-                className="flex items-center gap-2 text-sm font-semibold text-slate-200"
+                className="flex items-center gap-2 text-xs font-medium text-zinc-300"
               >
-                <AlignLeft className="h-4 w-4 text-cyan-400" />
+                <AlignLeft className="h-3.5 w-3.5 text-cyan-400" />
                 Description
               </label>
-              <span className="text-xs text-slate-500 tabular-nums">
+              <span className="text-xs text-zinc-500 tabular-nums">
                 {descriptionLength} chars
               </span>
             </div>
@@ -253,10 +253,10 @@ function AddProblem() {
               })}
               rows={5}
               placeholder="Describe the coding problem, constraints, and expected approach..."
-              className={`w-full resize-y rounded-xl border bg-slate-900/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition focus:ring-2 ${
+              className={`w-full resize-y rounded-lg border bg-[#090a0d] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none transition-colors focus:ring-2 ${
                 errors.description
                   ? 'border-rose-500/60 focus:border-rose-500 focus:ring-rose-500/20'
-                  : 'border-slate-800 focus:border-blue-500 focus:ring-blue-500/20'
+                  : 'border-zinc-800 focus:border-emerald-500 focus:ring-emerald-500/20'
               }`}
             />
             {errors.description?.message && (
@@ -268,15 +268,15 @@ function AddProblem() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-slate-800/80 pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-slate-500">
+        <div className="flex flex-col gap-3 border-t border-white/[0.06] pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-zinc-500">
             Problems added here appear immediately in Practice Problems.
           </p>
 
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 hover:from-blue-500 hover:via-indigo-500 hover:to-violet-500 transition-all disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 transition-colors disabled:opacity-60"
           >
             {submitting ? (
               <>

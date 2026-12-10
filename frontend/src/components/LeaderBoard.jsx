@@ -34,25 +34,25 @@ function Leaderboard() {
 
   const podiumConfig = {
     1: {
-      border: 'border-amber-500/45 bg-gradient-to-br from-amber-500/15 via-slate-900/95 to-slate-900',
-      badge: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
-      avatar: 'from-amber-400 to-orange-500',
+      border: 'border-amber-500/35 bg-[#12151b]',
+      badge: 'bg-amber-500/10 text-amber-300 border-amber-500/30',
+      avatar: 'border-amber-500/35 bg-amber-500/15 text-amber-300',
       icon: Crown,
       iconColor: 'text-amber-400',
       label: '1st Place'
     },
     2: {
-      border: 'border-slate-400/40 bg-gradient-to-br from-slate-400/15 via-slate-900/95 to-slate-900',
-      badge: 'bg-slate-400/20 text-slate-200 border-slate-400/40',
-      avatar: 'from-slate-300 to-slate-500',
+      border: 'border-zinc-500/35 bg-[#12151b]',
+      badge: 'bg-zinc-500/10 text-zinc-200 border-zinc-500/30',
+      avatar: 'border-zinc-500/35 bg-zinc-500/15 text-zinc-200',
       icon: Medal,
-      iconColor: 'text-slate-300',
+      iconColor: 'text-zinc-300',
       label: '2nd Place'
     },
     3: {
-      border: 'border-orange-500/40 bg-gradient-to-br from-orange-500/15 via-slate-900/95 to-slate-900',
-      badge: 'bg-orange-500/20 text-orange-300 border-orange-500/40',
-      avatar: 'from-orange-400 to-amber-700',
+      border: 'border-orange-500/35 bg-[#12151b]',
+      badge: 'bg-orange-500/10 text-orange-300 border-orange-500/30',
+      avatar: 'border-orange-500/35 bg-orange-500/15 text-orange-300',
       icon: Medal,
       iconColor: 'text-orange-400',
       label: '3rd Place'
@@ -64,19 +64,19 @@ function Leaderboard() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-300">
+          <div className="inline-flex items-center gap-2 rounded-md border border-amber-500/25 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-300">
             <Trophy className="h-3.5 w-3.5" />
             <span>Global Rankings</span>
           </div>
-          <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          <h1 className="mt-2.5 text-2xl font-semibold tracking-tight text-zinc-50">
             Leaderboard
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-zinc-400">
             Top coders ranked by problem-solving points and consistency.
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/90 px-4 py-2 text-xs font-medium text-slate-300 self-start sm:self-auto">
+        <div className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#12151b] px-3.5 py-2 text-xs font-medium text-zinc-300 self-start sm:self-auto">
           <TrendingUp className="h-4 w-4 text-emerald-400" />
           <span>Season 2026 • Live Standings</span>
         </div>
@@ -92,50 +92,50 @@ function Leaderboard() {
           return (
             <div
               key={student.rank}
-              className={`relative overflow-hidden rounded-2xl border p-5 shadow-xl transition-transform duration-200 hover:-translate-y-0.5 ${style.border}`}
+              className={`relative overflow-hidden rounded-xl border p-5 shadow-[0_1px_2px_rgba(0,0,0,0.45),0_8px_24px_rgba(0,0,0,0.24)] transition-colors duration-150 ${style.border}`}
             >
               <div className="flex items-center justify-between">
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${style.badge}`}
+                  className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-xs font-medium ${style.badge}`}
                 >
                   <Icon className={`h-3.5 w-3.5 ${style.iconColor}`} />
                   {style.label}
                 </span>
 
-                <span className="text-xs font-bold text-slate-400 tabular-nums">
+                <span className="text-xs font-semibold text-zinc-400 tabular-nums">
                   #{student.rank}
                 </span>
               </div>
 
               <div className="mt-5 flex items-center gap-3.5">
                 <div
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-lg font-extrabold text-white shadow-md ${style.avatar}`}
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border text-base font-bold ${style.avatar}`}
                 >
                   {student.name.charAt(0).toUpperCase()}
                 </div>
 
                 <div className="min-w-0">
-                  <h2 className="truncate text-lg font-bold text-white">
+                  <h2 className="truncate text-base font-semibold text-zinc-50">
                     {student.name}
                   </h2>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-zinc-400">
                     {student.solved} solved • {student.streak}
                   </p>
                 </div>
               </div>
 
               <div className="mt-5 flex items-baseline justify-between">
-                <span className="text-xs font-medium text-slate-400">Total Score</span>
-                <span className="inline-flex items-center gap-1 text-2xl font-extrabold text-white tabular-nums">
-                  <Zap className="h-4 w-4 text-blue-400" />
+                <span className="text-xs font-medium text-zinc-400">Total Score</span>
+                <span className="inline-flex items-center gap-1 text-xl font-semibold text-zinc-50 tabular-nums">
+                  <Zap className="h-4 w-4 text-emerald-400" />
                   {student.points}
                 </span>
               </div>
 
-              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-800/90">
+              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
                 <div
                   style={{ width: `${pct}%` }}
-                  className="h-full rounded-full bg-gradient-to-r from-blue-500 to-violet-500"
+                  className="h-full rounded-full bg-emerald-400"
                 />
               </div>
             </div>
@@ -144,9 +144,9 @@ function Leaderboard() {
       </div>
 
       {/* Full Leaderboard Table */}
-      <div className="overflow-x-auto rounded-2xl border border-slate-800/90 bg-[#0b1120]/90 shadow-xl">
+      <div className="overflow-x-auto rounded-xl cq-surface">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-slate-800 bg-slate-900/90 text-xs uppercase tracking-wider text-slate-400">
+          <thead className="border-b border-white/[0.07] bg-[#0d0f13] text-xs uppercase tracking-wider text-zinc-400">
             <tr>
               <th className="p-4 font-semibold">Rank</th>
               <th className="p-4 font-semibold">Student</th>
@@ -155,7 +155,7 @@ function Leaderboard() {
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-slate-800/80">
+          <tbody className="divide-y divide-white/[0.06]">
             {students.map((student) => {
               const pct = Math.round((student.points / maxPoints) * 100)
               const isCurrent =
@@ -167,20 +167,20 @@ function Leaderboard() {
                   key={student.rank}
                   className={`transition-colors ${
                     isCurrent
-                      ? 'bg-blue-600/10 hover:bg-blue-600/15'
-                      : 'hover:bg-slate-900/60'
+                      ? 'bg-emerald-500/10 hover:bg-emerald-500/15'
+                      : 'hover:bg-white/[0.02]'
                   }`}
                 >
                   <td className="p-4 whitespace-nowrap">
                     <span
-                      className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-bold tabular-nums ${
+                      className={`inline-flex h-8 w-8 items-center justify-center rounded-md border text-xs font-semibold tabular-nums ${
                         student.rank === 1
-                          ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
+                          ? 'border-amber-500/35 bg-amber-500/10 text-amber-300'
                           : student.rank === 2
-                          ? 'border-slate-400/40 bg-slate-400/15 text-slate-200'
+                          ? 'border-zinc-500/35 bg-zinc-500/10 text-zinc-200'
                           : student.rank === 3
-                          ? 'border-orange-500/40 bg-orange-500/15 text-orange-300'
-                          : 'border-slate-800 bg-slate-900 text-slate-400'
+                          ? 'border-orange-500/35 bg-orange-500/10 text-orange-300'
+                          : 'border-zinc-800 bg-[#0d0f13] text-zinc-400'
                       }`}
                     >
                       #{student.rank}
@@ -189,21 +189,21 @@ function Leaderboard() {
 
                   <td className="p-4 whitespace-nowrap">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600/80 to-violet-600/80 text-sm font-bold text-white">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-emerald-500/25 bg-emerald-500/10 text-xs font-bold text-emerald-300">
                         {student.name.charAt(0).toUpperCase()}
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-semibold text-white">
+                          <span className="font-semibold text-zinc-100">
                             {student.name}
                           </span>
                           {isCurrent && (
-                            <span className="rounded-full border border-blue-500/40 bg-blue-500/15 px-2 py-0.5 text-[10px] font-semibold text-blue-300">
+                            <span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
                               You
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-slate-500 sm:hidden">
+                        <p className="text-xs text-zinc-500 sm:hidden">
                           {student.solved} solved • {student.streak}
                         </p>
                       </div>
@@ -212,19 +212,19 @@ function Leaderboard() {
 
                   <td className="p-4 hidden sm:table-cell min-w-[200px]">
                     <div className="flex items-center gap-3">
-                      <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-800">
+                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-zinc-800">
                         <div
                           style={{ width: `${pct}%` }}
-                          className="h-full rounded-full bg-gradient-to-r from-blue-500 to-violet-500"
+                          className="h-full rounded-full bg-emerald-400"
                         />
                       </div>
-                      <span className="text-xs text-slate-400 tabular-nums w-10 text-right">
+                      <span className="text-xs text-zinc-400 tabular-nums w-10 text-right">
                         {pct}%
                       </span>
                     </div>
                   </td>
 
-                  <td className="p-4 text-right font-bold text-blue-400 tabular-nums whitespace-nowrap">
+                  <td className="p-4 text-right font-semibold text-emerald-400 tabular-nums whitespace-nowrap">
                     {student.points}
                   </td>
                 </tr>
