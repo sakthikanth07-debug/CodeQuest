@@ -3,5 +3,6 @@ export default {
     testMatch: ["**/tests/**/*.test.js"],
     transform: {},
     setupFilesAfterEnv: ["<rootDir>/tests/setup.js"],
-    testTimeout: 30000
+    testTimeout: 30000,
+    maxWorkers: 1
 };

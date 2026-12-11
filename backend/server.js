@@ -14,6 +14,7 @@ import { Server } from "socket.io";
 
 import socketAuth from "./middleware/socketAuth.js";
 import logger from "./utils/logger.js";
+import { seedDSAProblems } from "./utils/seedDSAProblems.js";
 
 const PORT = process.env.PORT || 5000;
 
@@ -47,6 +48,9 @@ io.on("connection", (socket) => {
 const startServer = async () => {
     try {
         await connectDB();
+
+        const seedSummary = await seedDSAProblems();
+        logger.info("Curated DSA problems ready", seedSummary);
 
         server.listen(PORT, () => {
             logger.info(`CodeQuest server running on port ${PORT}`);

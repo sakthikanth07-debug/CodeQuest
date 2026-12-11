@@ -298,3 +298,96 @@ describe("Problem CRUD Testing", () => {
     });
 
 });
+
+
+// ===============================
+// PROFILE, ROLE & AI VALIDATION TESTING
+// ===============================
+
+describe("Profile, Role Authorization & AI Chat Validation", () => {
+
+    test("blocks unauthenticated profile access and returns logged-in student profile without password", async () => {
+        const unauthRes = await request(app).get("/api/problems/profile");
+        expect(unauthRes.statusCode).toBe(401);
+
+        const hashedPassword = await bcrypt.hash("Test@123", 10);
+        await Student.create({
+            name: "Profile Student",
+            email: "profile@codequest.test",
+            department: "CSE",
+            age: 20,
+            password: hashedPassword,
+            role: "student"
+        });
+
+        const agent = request.agent(app);
+        await agent
+            .post("/api/problems/login")
+            .send({ email: "profile@codequest.test", password: "Test@123" });
+
+        const profileRes = await agent.get("/api/problems/profile");
+        expect(profileRes.statusCode).toBe(200);
+        expect(profileRes.body.success).toBe(true);
+        expect(profileRes.body.student.email).toBe("profile@codequest.test");
+        expect(profileRes.body.student.password).toBeUndefined();
+    });
+
+    test("blocks non-admin students from creating problems", async () => {
+        const hashedPassword = await bcrypt.hash("Test@123", 10);
+        await Student.create({
+            name: "Regular Student",
+            email: "studentrole@codequest.test",
+            department: "IT",
+            age: 21,
+            password: hashedPassword,
+            role: "student"
+        });
+
+        const agent = request.agent(app);
+        await agent
+            .post("/api/problems/login")
+            .send({ email: "studentrole@codequest.test", password: "Test@123" });
+
+        const res = await agent.post("/api/problems").send(
+            {
+                title: "Unauthorized Problem",
+                body: "Should be blocked by roleMiddleware",
+                userId: 1
+            }
+        );
+
+        expect(res.statusCode).toBe(403);
+        expect(res.body.success).toBe(false);
+    });
+
+    test("blocks unauthenticated AI chat and rejects empty messages", async () => {
+        const unauthRes = await request(app)
+            .post("/api/ai/chat")
+            .send({ message: "Explain binary search" });
+        expect(unauthRes.statusCode).toBe(401);
+
+        const hashedPassword = await bcrypt.hash("Test@123", 10);
+        await Student.create({
+            name: "AI Student",
+            email: "aistudent@codequest.test",
+            department: "CSE",
+            age: 20,
+            password: hashedPassword,
+            role: "student"
+        });
+
+        const agent = request.agent(app);
+        await agent
+            .post("/api/problems/login")
+            .send({ email: "aistudent@codequest.test", password: "Test@123" });
+
+        const emptyMsgRes = await agent
+            .post("/api/ai/chat")
+            .send({ message: "   " });
+
+        expect(emptyMsgRes.statusCode).toBe(400);
+        expect(emptyMsgRes.body.success).toBe(false);
+        expect(emptyMsgRes.body.message).toBe("Please enter a message.");
+    });
+
+});

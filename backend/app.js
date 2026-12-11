@@ -8,6 +8,7 @@ import path from "path";
 import errorHandler from "./middleware/errorHandler.js";
 import problemRouter from "./route/problemRouter.js";
 import aiRouter from "./route/aiRouter.js";
+import dsaRouter from "./route/dsaRouter.js";
 
 if (process.env.NODE_ENV !== "test") {
     dotenv.config({ quiet: true });
@@ -59,6 +60,9 @@ app.use("/api/problems", problemRouter);
 
 // AI chatbot routes
 app.use("/api/ai", aiRouter);
+
+// LeetCode DSA tracker routes
+app.use("/api/dsa", dsaRouter);
 
 app.get("/", (req, res) => {
     res.json({

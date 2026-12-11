@@ -3,3 +3,20 @@
 {"level":"error","message":"Activity not emitted: Socket.io unavailable","timestamp":"2026-12-09T03:25:10.514Z"}
 {"level":"error","message":"Server startup failed read ECONNRESET","timestamp":"2026-12-10T03:32:42.872Z"}
 {"level":"error","message":"Server startup failed Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/","timestamp":"2026-12-10T03:33:21.015Z"}
+{"level":"error","message":"Activity not emitted: Socket.io unavailable","timestamp":"2026-12-10T09:09:57.808Z"}
+{"level":"error","message":"Activity not emitted: Socket.io unavailable","timestamp":"2026-12-10T09:10:02.025Z"}
+{"level":"error","message":"Activity not emitted: Socket.io unavailable","timestamp":"2026-12-10T09:10:05.384Z"}
+{"level":"error","message":"Server error listen EADDRINUSE: address already in use :::5000","timestamp":"2026-12-10T09:10:29.469Z"}
+{"level":"error","message":"Server error listen EADDRINUSE: address already in use :::5000","timestamp":"2026-12-10T09:14:57.239Z"}
+{"level":"error","message":"Activity not emitted: Socket.io unavailable","timestamp":"2026-12-10T09:36:24.476Z"}
+{"level":"error","message":"Activity not emitted: Socket.io unavailable","timestamp":"2026-12-10T09:36:27.161Z"}
+{"level":"error","message":"Activity not emitted: Socket.io unavailable","timestamp":"2026-12-10T09:36:29.505Z"}
+{"level":"error","message":"Activity not emitted: Socket.io unavailable","timestamp":"2026-12-10T09:38:51.946Z"}
+{"level":"error","message":"Activity not emitted: Socket.io unavailable","timestamp":"2026-12-10T09:38:54.506Z"}
+{"level":"error","message":"Activity not emitted: Socket.io unavailable","timestamp":"2026-12-10T09:38:57.069Z"}
+{"level":"error","message":"Activity not emitted: Socket.io unavailable","timestamp":"2026-12-11T16:14:54.146Z"}
+{"level":"error","message":"Activity not emitted: Socket.io unavailable","timestamp":"2026-12-11T16:14:55.193Z"}
+{"level":"error","message":"Activity not emitted: Socket.io unavailable","timestamp":"2026-12-11T16:14:56.180Z"}
+{"level":"error","message":"Activity not emitted: Socket.io unavailable","timestamp":"2026-12-11T16:18:02.541Z"}
+{"level":"error","message":"Activity not emitted: Socket.io unavailable","timestamp":"2026-12-11T16:18:03.534Z"}
+{"level":"error","message":"Activity not emitted: Socket.io unavailable","timestamp":"2026-12-11T16:18:04.564Z"}

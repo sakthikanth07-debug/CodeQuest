@@ -1,9 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import {
   LayoutDashboard,
-  Code2,
-  PlusCircle,
   TrendingUp,
   Trophy,
   FolderKanban,
@@ -11,8 +9,10 @@ import {
   ChevronLeft,
   ChevronRight,
   X,
-  Flame
+  Flame,
+  Target
 } from 'lucide-react'
+import { getDSAStats } from '../services/dsaApi'
 
 function Sidebar({
   mobileOpen = false,
@@ -20,10 +20,40 @@ function Sidebar({
   collapsed = false,
   onToggleCollapse = () => {}
 }) {
+  const [dsaStats, setDsaStats] = useState(null)
+
+  useEffect(() => {
+    let active = true
+
+    const initSidebarStats = async () => {
+      try {
+        const res = await getDSAStats()
+        if (active) setDsaStats(res?.stats || null)
+      } catch {
+        if (active) setDsaStats(null)
+      }
+    }
+
+    initSidebarStats()
+
+    const handleProgressUpdated = async (event) => {
+      if (event?.detail && typeof event.detail === 'object') {
+        setDsaStats(event.detail)
+      } else {
+        await initSidebarStats()
+      }
+    }
+
+    window.addEventListener('dsa-progress-updated', handleProgressUpdated)
+    return () => {
+      active = false
+      window.removeEventListener('dsa-progress-updated', handleProgressUpdated)
+    }
+  }, [])
+
   const menuItems = [
     { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
-    { name: 'Practice Problems', path: '/practice', icon: Code2 },
-    { name: 'Add Problem', path: '/add-problem', icon: PlusCircle },
+    { name: 'DSA Tracker', path: '/dsa-tracker', icon: Target },
     { name: 'My Progress', path: '/progress', icon: TrendingUp },
     { name: 'Leaderboard', path: '/leaderboard', icon: Trophy },
     { name: 'Problem Manager', path: '/problems', icon: FolderKanban },
@@ -38,6 +68,16 @@ function Sidebar({
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [mobileOpen, onClose])
+
+  const currentStreak = dsaStats?.streak?.currentStreak ?? 0
+  const solvedCount = dsaStats?.solvedCount ?? 0
+  const totalProblems = dsaStats?.totalProblems ?? 200
+  const dailyGoal = dsaStats?.dailyGoal ?? {
+    solvedToday: 0,
+    target: 5,
+    remaining: 5,
+    percentage: 0
+  }
 
   const renderNavLinks = (isMobile = false) => (
     <ul className="flex flex-col gap-1">
@@ -132,17 +172,17 @@ function Sidebar({
         <div className="mt-4 rounded-lg border border-white/[0.07] bg-[#12151b] p-3.5">
           <div className="flex items-center gap-2 text-xs font-semibold text-lime-300">
             <Flame className="h-4 w-4 text-lime-400" />
-            <span>12-Day Streak Active</span>
+            <span>{currentStreak}-Day Verified Streak</span>
           </div>
-          <p className="mt-1 text-xs text-zinc-400">
-            2 more problems to hit today&apos;s coding goal.
+          <p className="mt-1 text-xs text-zinc-400 tabular-nums">
+            {solvedCount} / {totalProblems} DSA problems solved.
           </p>
           <Link
-            to="/practice"
+            to="/dsa-tracker"
             onClick={onClose}
             className="mt-3 block w-full rounded-md border border-emerald-500/30 bg-emerald-500/10 py-1.5 text-center text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors"
           >
-            Continue Practice
+            Open DSA Tracker
           </Link>
         </div>
       </aside>
@@ -188,13 +228,18 @@ function Sidebar({
             <div className="mt-4 rounded-lg border border-white/[0.07] bg-[#12151b] p-3.5">
               <div className="flex items-center gap-2 text-xs font-semibold text-lime-300">
                 <Flame className="h-4 w-4 text-lime-400" />
-                <span>Daily Goal: 4 / 6</span>
+                <span className="tabular-nums">
+                  Daily Goal: {dailyGoal.solvedToday} / {dailyGoal.target}
+                </span>
               </div>
               <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
-                <div className="h-full w-2/3 rounded-full bg-emerald-400" />
+                <div
+                  style={{ width: `${dailyGoal.percentage}%` }}
+                  className="h-full rounded-full bg-emerald-400 transition-all duration-300"
+                />
               </div>
-              <p className="mt-2 text-[11px] text-zinc-400">
-                Stay consistent to climb the global leaderboard.
+              <p className="mt-2 text-[11px] text-zinc-400 tabular-nums">
+                {solvedCount} / {totalProblems} solved • {currentStreak}-day streak
               </p>
             </div>
           )}

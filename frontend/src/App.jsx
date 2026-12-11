@@ -10,9 +10,8 @@ import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import AIChat from './pages/AIChat'
+import DSATracker from './pages/DSATracker'
 
-import PracticeProblems from './components/PracticeProblems'
-import AddProblem from './components/AddProblem'
 import MyProgress from './components/MyProgress'
 import Leaderboard from './components/LeaderBoard'
 import Students from './components/CodingChallenges'
@@ -68,8 +67,7 @@ function App() {
       {/* Dashboard and application pages */}
       <Route path="/" element={<Layout />}>
         <Route path="dashboard" element={<Dashboard />} />
-        <Route path="practice" element={<PracticeProblems />} />
-        <Route path="add-problem" element={<AddProblem />} />
+        <Route path="dsa-tracker" element={<DSATracker />} />
         <Route path="progress" element={<MyProgress />} />
         <Route path="leaderboard" element={<Leaderboard />} />
         <Route path="students" element={<Students />} />

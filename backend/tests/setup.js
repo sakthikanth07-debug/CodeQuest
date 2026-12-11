@@ -9,7 +9,7 @@ const currentDirectory = path.dirname(currentFile);
 
 dotenv.config({
     path: path.resolve(currentDirectory, "../.env.test"),
-    override: true,
+    override: false,
     quiet: true
 });
 
@@ -162,11 +162,12 @@ const resolveMongoUri = async (mongoUri) => {
 };
 
 export const connectTestDB = async () => {
-    if (!process.env.MONGO_URI_TEST) {
-        throw new Error("MONGO_URI_TEST is missing in .env.test");
+    const rawMongoUri = process.env.MONGO_URI_TEST || process.env.TEST_MONGO_URI;
+    if (!rawMongoUri) {
+        throw new Error("MONGO_URI_TEST (or TEST_MONGO_URI) is missing");
     }
 
-    const connectionUri = await resolveMongoUri(process.env.MONGO_URI_TEST);
+    const connectionUri = await resolveMongoUri(rawMongoUri);
 
     await mongoose.connect(connectionUri, {
         serverSelectionTimeoutMS: 10000,
